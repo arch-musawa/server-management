@@ -1,0 +1,430 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deploy Template Sheet — Dockyard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'terminal-surface': '#0F172A',
+        'on-terminal-surface': '#E2E8F0',
+        'terminal-muted': '#94A3B8',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#316BF3',
+        'light-on-secondary-container': '#FEFCFF',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006C63',
+        'light-on-tertiary-container': '#97EADE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#CDD7FF',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#006C63',
+        'dark-on-tertiary-container': '#97EADE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Background Shell Preview (Muted Context) -->
+    <aside class="w-full lg:w-[220px] shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between lg:min-h-[1024px] opacity-60" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Dockyard</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 opacity-50">
+      <header class="min-h-[56px] border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">acme-prod / Templates &amp; databases</span>
+      </header>
+      <main class="p-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="h-32 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md"></div>
+        <div class="h-32 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md"></div>
+        <div class="h-32 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md"></div>
+      </main>
+    </div>
+
+    <!-- Scrim + Right-Aligned Sheet -->
+    <div class="fixed inset-0 z-20 bg-light-inverse-surface/40" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 top-0 min-h-[1024px] z-30 flex justify-end pointer-events-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <section role="dialog" aria-modal="true" aria-labelledby="deploy-template-title" class="pointer-events-auto w-full max-w-[620px] min-h-[1024px] bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Sheet Header -->
+        <div class="p-gutter-lg border-b border-light-outline-variant flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">One-Click Template · Customize &amp; Provision</span>
+            <h1 id="deploy-template-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Deploy template</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Configure image version, resource limits, persistent NVMe volume, and environment overrides before provisioning.</p>
+          </div>
+          <a href="../templates-databases/One-Click%20Templates%20%26%20Databases.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close sheet" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <!-- Sheet Form Body -->
+        <form class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+          <!-- Template & Version Selection -->
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tpl-select" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Template</label>
+                <select id="tpl-select" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-0">
+                  <option value="pgvector">PostgreSQL 16 + pgvector</option>
+                  <option value="redis">Redis 7.2 Cluster</option>
+                  <option value="minio">MinIO S3 Object Store</option>
+                  <option value="clickhouse">ClickHouse 24 Analytics</option>
+                  <option value="grafana">Grafana + Prometheus Stack</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tpl-tag" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Image version / tag</label>
+                <select id="tpl-tag" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+                  <option value="pg16">pgvector/pgvector:pg16</option>
+                  <option value="pg16.4">pgvector/pgvector:0.7.4-pg16</option>
+                  <option value="pg15">pgvector/pgvector:pg15</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span id="tpl-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Includes PgBouncer pooling, HNSW vector index support, and daily WAL archiving.</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container shrink-0">Verified</span>
+            </div>
+          </div>
+
+          <!-- Project, Service Name & Node Placement -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="tpl-project" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Target project</label>
+              <select id="tpl-project" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-0">
+                <option value="ecommerce-core">ecommerce-core</option>
+                <option value="analytics-pipeline">analytics-pipeline</option>
+                <option value="internal-tools">internal-tools</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="tpl-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Instance name</label>
+              <input id="tpl-name" type="text" value="pg-analytics" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="tpl-node" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Target server node</label>
+              <select id="tpl-node" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+                <option value="fra-hetzner-01">fra-hetzner-01</option>
+                <option value="nyc-do-02">nyc-do-02</option>
+                <option value="sgp-vultr-01">sgp-vultr-01</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Resource Limits & Persistent Volume -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Resources &amp; persistent storage</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tpl-cpu" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU limit</label>
+                <select id="tpl-cpu" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+                  <option>1 vCPU</option>
+                  <option selected>2 vCPU</option>
+                  <option>4 vCPU</option>
+                  <option>8 vCPU</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tpl-ram" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Memory limit</label>
+                <select id="tpl-ram" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+                  <option>1 GB</option>
+                  <option>2 GB</option>
+                  <option selected>4 GB</option>
+                  <option>8 GB</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tpl-vol-size" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">NVMe volume</label>
+                <select id="tpl-vol-size" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+                  <option>20 GB</option>
+                  <option selected>50 GB</option>
+                  <option>100 GB</option>
+                  <option>250 GB</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tpl-port" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Internal port</label>
+                <input id="tpl-port" type="text" value="5432" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-secondary focus:ring-0">
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <label for="tpl-mount" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Volume mount path</label>
+              <input id="tpl-mount" type="text" value="/var/lib/postgresql/data" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Template Feature & Backup Toggles -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Template options</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Automated S3 backups (02:00 UTC)</span>
+              </label>
+              <label class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Private network DNS only</span>
+              </label>
+              <label class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Enable PgBouncer pooling</span>
+              </label>
+              <label class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-sm flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Expose public TLS endpoint</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Environment & Compose Override -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="tpl-env" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Environment &amp; init overrides (.env)</label>
+              <button type="button" id="regen-secret-btn" class="font-label text-label-sm text-light-secondary hover:underline">
+                <span data-design-text-token="label-sm">Regenerate password</span>
+              </button>
+            </div>
+            <textarea id="tpl-env" rows="4" class="w-full rounded border border-light-outline-variant bg-terminal-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm text-on-terminal-surface focus:border-light-secondary focus:ring-0">POSTGRES_USER=dockyard_admin
+POSTGRES_DB=ecommerce_analytics
+POSTGRES_PASSWORD=dk_live_9f82a4c1e7b03d19
+POSTGRES_INITDB_ARGS=--encoding=UTF8 --data-checksums</textarea>
+          </div>
+        </form>
+
+        <!-- Sheet Footer Actions -->
+        <div class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+          <a href="../templates-databases/One-Click%20Templates%20%26%20Databases.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </a>
+
+          <a href="../service-detail/Service%20Detail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Provision template</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const presets = {
+        pgvector: {
+          name: 'pg-analytics',
+          port: '5432',
+          mount: '/var/lib/postgresql/data',
+          summary: 'Includes PgBouncer pooling, HNSW vector index support, and daily WAL archiving.',
+          tags: ['pgvector/pgvector:pg16', 'pgvector/pgvector:0.7.4-pg16', 'pgvector/pgvector:pg15'],
+          env: 'POSTGRES_USER=dockyard_admin\nPOSTGRES_DB=ecommerce_analytics\nPOSTGRES_PASSWORD=dk_live_9f82a4c1e7b03d19\nPOSTGRES_INITDB_ARGS=--encoding=UTF8 --data-checksums'
+        },
+        redis: {
+          name: 'redis-queue',
+          port: '6379',
+          mount: '/data',
+          summary: 'In-memory key-value store with AOF persistence, LRU eviction, and TLS auth.',
+          tags: ['redis:7.2-alpine', 'redis:7.4-bookworm'],
+          env: 'REDIS_APPENDONLY=yes\nREDIS_MAXMEMORY=3gb\nREDIS_MAXMEMORY_POLICY=allkeys-lru\nREDIS_PASSWORD=dk_live_4c1e7b03d199f82a'
+        },
+        minio: {
+          name: 'minio-media',
+          port: '9000',
+          mount: '/data',
+          summary: 'S3-compatible object storage with erasure coding and Traefik TLS console.',
+          tags: ['minio/minio:RELEASE.2025-02-18', 'minio/minio:latest'],
+          env: 'MINIO_ROOT_USER=dockyard_s3\nMINIO_ROOT_PASSWORD=dk_live_7b03d199f82a4c1e\nMINIO_BROWSER_REDIRECT_URL=https://s3.dockyard.dev'
+        },
+        clickhouse: {
+          name: 'ch-events',
+          port: '8123',
+          mount: '/var/lib/clickhouse',
+          summary: 'Columnar OLAP analytics engine with ZSTD compression and HTTP/native endpoints.',
+          tags: ['clickhouse/clickhouse-server:24.8', 'clickhouse/clickhouse-server:24.3-alpine'],
+          env: 'CLICKHOUSE_DB=events\nCLICKHOUSE_USER=analytics_ro\nCLICKHOUSE_PASSWORD=dk_live_03d199f82a4c1e7b'
+        },
+        grafana: {
+          name: 'obs-grafana',
+          port: '3000',
+          mount: '/var/lib/grafana',
+          summary: 'Pre-wired Grafana + Prometheus dashboards for Dockyard nodes and Traefik metrics.',
+          tags: ['grafana/grafana:11.4.0', 'grafana/grafana:11.2.2'],
+          env: 'GF_SECURITY_ADMIN_USER=admin\nGF_SECURITY_ADMIN_PASSWORD=dk_live_82a4c1e7b03d199f\nGF_SERVER_ROOT_URL=https://metrics.dockyard.dev'
+        }
+      };
+
+      const tplSelect = document.getElementById('tpl-select');
+      const tplTag = document.getElementById('tpl-tag');
+      const tplName = document.getElementById('tpl-name');
+      const tplPort = document.getElementById('tpl-port');
+      const tplMount = document.getElementById('tpl-mount');
+      const tplSummary = document.getElementById('tpl-summary');
+      const tplEnv = document.getElementById('tpl-env');
+
+      if (tplSelect) {
+        tplSelect.addEventListener('change', () => {
+          const p = presets[tplSelect.value];
+          if (!p) return;
+          if (tplName) tplName.value = p.name;
+          if (tplPort) tplPort.value = p.port;
+          if (tplMount) tplMount.value = p.mount;
+          if (tplSummary) tplSummary.textContent = p.summary;
+          if (tplEnv) tplEnv.value = p.env;
+          if (tplTag) {
+            tplTag.innerHTML = '';
+            p.tags.forEach((t) => {
+              const opt = document.createElement('option');
+              opt.value = t;
+              opt.textContent = t;
+              tplTag.appendChild(opt);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scheduled Jobs &amp; Cron — Dockyard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'terminal-surface': '#0F172A',
+        'on-terminal-surface': '#E2E8F0',
+        'terminal-muted': '#94A3B8',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#316BF3',
+        'light-on-secondary-container': '#FEFCFF',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006C63',
+        'light-on-tertiary-container': '#97EADE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#CDD7FF',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#006C63',
+        'dark-on-tertiary-container': '#97EADE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Rail -->
+    <aside class="w-full lg:w-[220px] shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Dockyard</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant">v2.8</span>
+        </div>
+
+        <div class="px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">acme-prod</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">3 nodes · EU/US/AP</span>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">unfold_more</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../projects-overview/Projects%20%26%20Deployments%20Overview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+            <span data-design-text-token="label-lg">Projects &amp; Deploys</span>
+          </a>
+          <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Build Logs</span>
+          </a>
+          <a href="../templates-databases/One-Click%20Templates%20%26%20Databases.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+            <span data-design-text-token="label-lg">Templates &amp; DBs</span>
+          </a>
+          <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg">Server Nodes</span>
+          </a>
+          <a href="../resource-monitoring/Resource%20Monitoring%20%26%20Telemetry.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Monitoring</span>
+          </a>
+          <a href="../domains-ssl/Domains%20%26%20SSL.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Domains &amp; SSL</span>
+          </a>
+          <a href="../env-secrets/Env%20%26%20Secrets.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Env &amp; Secrets</span>
+          </a>
+          <a href="../cron-jobs/Scheduled%20Jobs%20%26%20Cron.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Cron &amp; Jobs</span>
+          </a>
+          <a href="../backups-recovery/Backups%20%26%20Recovery.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">backup</span>
+            <span data-design-text-token="label-lg">Backups</span>
+          </a>
+          <a href="../settings/Workspace%20Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Cluster healthy" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">3/3 nodes online</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Traefik v3</span>
+        </div>
+        <a href="../account-security/Account%20%26%20Security%20Settings.html" class="flex items-center gap-gutter-sm pt-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="w-7 h-7 rounded-full bg-light-surface-container flex items-center justify-center border border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">MC</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Maya Chen</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Platform Lead</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 min-h-[56px] border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">acme-prod</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-outline">/</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Scheduled Jobs &amp; Cron</span>
+        </div>
+
+        <button type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New cron job</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Scheduled Jobs &amp; Cron</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Containerized cron commands, database maintenance tasks, and HTTP webhook triggers across <span class="font-mono text-mono-sm text-light-on-surface">acme-prod</span>.</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Scheduler timezone: UTC</span>
+        </section>
+
+        <!-- KPI Summary -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Active schedules</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">5 jobs</span>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">24h success rate</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">99.4%</span>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Next execution</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">in 14m</span>
+          </article>
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Avg duration</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">4.2s</span>
+          </article>
+        </section>
+
+        <!-- Cron Jobs Table -->
+        <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Job name</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Schedule</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Target container</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Last run</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Status</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">billing-reconcile</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">./worker reconcile --stripe</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">*/15 * * * *</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">worker-billing (fra-hetzner-01)</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1m ago · 2.4s</span></td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Exit 0</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm text-right"><button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm hover:bg-light-surface-container">Run now</button></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">pg-daily-snapshot</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">dockyard backup pg-primary --s3</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">0 3 * * *</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">pg-primary (fra-hetzner-01)</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10h ago · 14.8s</span></td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Exit 0</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm text-right"><button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm hover:bg-light-surface-container">Run now</button></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">session-gc</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">POST https://api.dockyard.dev/internal/gc</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">0 * * * *</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">api-gateway (HTTP Webhook)</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">16m ago · 0.6s</span></td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">200 OK</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm text-right"><button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm hover:bg-light-surface-container">Run now</button></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-md py-gutter-sm">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">catalog-search-reindex</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">npm run search:reindex</span>
+                  </div>
+                </td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">0 4 * * 0</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">web-storefront (nyc-do-02)</span></td>
+                <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5d ago · 8.1s</span></td>
+                <td class="px-gutter-md py-gutter-sm">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Exit 0</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-gutter-sm text-right"><button type="button" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm hover:bg-light-surface-container">Run now</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Recent Cron Execution Output -->
+        <section class="rounded-md bg-terminal-surface text-on-terminal-surface p-gutter-md flex flex-col gap-gutter-sm border border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-terminal-surface">Last run output: billing-reconcile (run_984a1)</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-terminal-muted tabular-nums">Exit 0 · 2.4s</span>
+          </div>
+          <pre data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-terminal-surface overflow-x-auto leading-relaxed">[13:15:00 UTC] Connecting to pg-primary.ecommerce-core.internal:5432...
+[13:15:01 UTC] Checking 48 pending invoices against Stripe API...
+[13:15:02 UTC] Reconciled 48/48 invoices (0 mismatches). Done in 2.41s.</pre>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

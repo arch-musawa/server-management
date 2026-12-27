@@ -1,0 +1,6 @@
+{
+  "name": "Scace",
+  "description": "Hybrid server management and PaaS console combining Git-push deploys, Docker control, real-time monitoring, and one-click databases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

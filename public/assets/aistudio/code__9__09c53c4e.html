@@ -1,0 +1,940 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Monitoring &amp; Telemetry — Dockyard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'terminal-surface': '#0F172A',
+        'on-terminal-surface': '#E2E8F0',
+        'terminal-muted': '#94A3B8',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#316BF3',
+        'light-on-secondary-container': '#FEFCFF',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006C63',
+        'light-on-tertiary-container': '#97EADE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#CDD7FF',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#006C63',
+        'dark-on-tertiary-container': '#97EADE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Rail (Verbatim Shell + Monitoring) -->
+    <aside class="w-full lg:w-[220px] shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Dockyard</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant">v2.8</span>
+        </div>
+
+        <div class="px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">acme-prod</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">3 nodes · EU/US/AP</span>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">unfold_more</span>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../projects-overview/Projects%20%26%20Deployments%20Overview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+            <span data-design-text-token="label-lg">Projects &amp; Deploys</span>
+          </a>
+          <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Build Logs</span>
+          </a>
+          <a href="../templates-databases/One-Click%20Templates%20%26%20Databases.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+            <span data-design-text-token="label-lg">Templates &amp; DBs</span>
+          </a>
+          <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg">Server Nodes</span>
+          </a>
+          <a href="../resource-monitoring/Resource%20Monitoring%20%26%20Telemetry.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Monitoring</span>
+          </a>
+          <a href="../domains-ssl/Domains%20%26%20SSL.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Domains &amp; SSL</span>
+          </a>
+          <a href="../env-secrets/Env%20%26%20Secrets.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Env &amp; Secrets</span>
+          </a>
+          <a href="../cron-jobs/Scheduled%20Jobs%20%26%20Cron.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Cron &amp; Jobs</span>
+          </a>
+          <a href="../backups-recovery/Backups%20%26%20Recovery.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">backup</span>
+            <span data-design-text-token="label-lg">Backups</span>
+          </a>
+          <a href="../settings/Workspace%20Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Cluster healthy" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">3/3 nodes online</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Traefik v3</span>
+        </div>
+        <a href="../account-security/Account%20%26%20Security%20Settings.html" class="flex items-center gap-gutter-sm pt-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="w-7 h-7 rounded-full bg-light-surface-container flex items-center justify-center border border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">MC</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Maya Chen</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Platform Lead</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Breadcrumb & Command Bar (Verbatim Shell) -->
+      <header class="sticky top-0 z-20 min-h-[56px] border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">acme-prod</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-outline">/</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Resource monitoring &amp; telemetry</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant min-w-[260px]">
+            <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">search</span>
+            <input type="text" placeholder="Search services, commits, nodes..." aria-label="Search services, commits, or nodes" class="w-full bg-transparent border-none p-0 text-body-sm text-light-on-surface placeholder:text-light-outline focus:ring-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">⌘K</span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../add-project-sheet/Add%20Project%20Sheet.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New project</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Page Title & Telemetry Controls -->
+        <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Resource monitoring &amp; telemetry</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Cluster-wide CPU, memory, disk I/O, and network throughput sampled every 10s across acme-prod.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <!-- Node Filter Select -->
+            <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest">
+              <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">dns</span>
+              <label for="node-filter" class="sr-only">Filter by server node</label>
+              <select id="node-filter" class="bg-transparent border-none py-gutter-xs pl-0 pr-gutter-lg font-label text-label-md text-light-on-surface focus:ring-0">
+                <option value="all">All 3 nodes (48 vCPU · 192 GB)</option>
+                <option value="fra-hetzner-01">fra-hetzner-01 (EU · 16 vCPU)</option>
+                <option value="nyc-do-02">nyc-do-02 (US · 16 vCPU)</option>
+                <option value="sgp-vultr-01">sgp-vultr-01 (AP · 16 vCPU)</option>
+              </select>
+            </div>
+
+            <!-- Time Range Segmented Selector -->
+            <div role="group" aria-label="Telemetry time range" class="inline-flex items-center p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs">
+              <button type="button" data-range="15m" class="range-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">15m</span>
+              </button>
+              <button type="button" data-range="1h" aria-pressed="true" class="range-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">1h</span>
+              </button>
+              <button type="button" data-range="6h" class="range-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">6h</span>
+              </button>
+              <button type="button" data-range="24h" class="range-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">24h</span>
+              </button>
+              <button type="button" data-range="7d" class="range-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">7d</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cluster KPI Summary Strip -->
+        <section aria-label="Cluster resource summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- KPI 1: Aggregate CPU -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Aggregate CPU</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Nominal</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="kpi-cpu-val" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface tabular-nums">44.8%</span>
+              <span id="kpi-cpu-sub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">21.5 / 48 vCPU</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="kpi-cpu-bar" class="h-full bg-light-primary rounded-full" style="width: 44.8%;"></div>
+            </div>
+            <span id="kpi-cpu-foot" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Peak 68.2% on nyc-do-02 · Load 1.84</span>
+          </article>
+
+          <!-- KPI 2: Aggregate Memory -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Aggregate memory</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant">ECC RAM</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="kpi-ram-val" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface tabular-nums">62.4%</span>
+              <span id="kpi-ram-sub" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">119.8 / 192 GB</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="kpi-ram-bar" class="h-full bg-light-secondary rounded-full" style="width: 62.4%;"></div>
+            </div>
+            <span id="kpi-ram-foot" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">14.2 GB page cache · 0 OOM kills</span>
+          </article>
+
+          <!-- KPI 3: Disk I/O -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Disk I/O throughput</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">NVMe Gen4</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="kpi-disk-val" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface tabular-nums">184</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">MB/s</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span id="kpi-disk-read" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">R: 112 MB/s</span>
+              <span id="kpi-disk-write" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">W: 72 MB/s</span>
+            </div>
+            <span id="kpi-disk-foot" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1,420 IOPS · 41.2% volume capacity</span>
+          </article>
+
+          <!-- KPI 4: Network Bandwidth -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Network bandwidth</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">10 Gbps</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="kpi-net-val" data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface tabular-nums">648</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Mbps</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+              <span id="kpi-net-in" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">In: 392 Mbps</span>
+              <span id="kpi-net-out" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary tabular-nums">Out: 256 Mbps</span>
+            </div>
+            <span id="kpi-net-foot" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0.02% packet drop · 18ms p95 edge</span>
+          </article>
+        </section>
+
+        <!-- Primary Telemetry Charts Row -->
+        <section aria-label="Resource utilization charts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- Left: CPU & Memory Time-Series (7 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">CPU &amp; memory utilization</h2>
+                <span id="chart-window-label" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Last 60 minutes · 10s sampling interval</span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">CPU %</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Memory %</span>
+                </div>
+              </div>
+            </header>
+
+            <!-- Crisp SVG Line Chart -->
+            <div class="w-full flex flex-col gap-gutter-xs">
+              <div class="relative w-full">
+                <svg viewBox="0 0 640 210" class="w-full h-auto overflow-visible" role="img" aria-label="CPU and memory utilization over time">
+                  <!-- Horizontal Gridlines -->
+                  <g class="text-light-outline-variant" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3">
+                    <line x1="40" y1="20" x2="628" y2="20"></line>
+                    <line x1="40" y1="62" x2="628" y2="62"></line>
+                    <line x1="40" y1="104" x2="628" y2="104"></line>
+                    <line x1="40" y1="146" x2="628" y2="146"></line>
+                    <line x1="40" y1="188" x2="628" y2="188" stroke-dasharray="0"></line>
+                  </g>
+
+                  <!-- Y-Axis Labels -->
+                  <g class="text-light-on-surface-variant font-mono text-mono-sm" fill="currentColor" text-anchor="end">
+                    <text x="32" y="24">100%</text>
+                    <text x="32" y="66">75%</text>
+                    <text x="32" y="108">50%</text>
+                    <text x="32" y="150">25%</text>
+                    <text x="32" y="192">0%</text>
+                  </g>
+
+                  <!-- Memory Area Fill -->
+                  <path id="ram-area" class="text-light-secondary" fill="currentColor" fill-opacity="0.08" d="M 40,88 L 94,86 L 148,84 L 202,82 L 256,80 L 310,78 L 364,81 L 418,83 L 472,82 L 526,84 L 580,82 L 628,83 L 628,188 L 40,188 Z"></path>
+
+                  <!-- Memory Line -->
+                  <path id="ram-line" class="text-light-secondary" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M 40,88 L 94,86 L 148,84 L 202,82 L 256,80 L 310,78 L 364,81 L 418,83 L 472,82 L 526,84 L 580,82 L 628,83"></path>
+
+                  <!-- CPU Line -->
+                  <path id="cpu-line" class="text-light-primary" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" d="M 40,126 L 94,118 L 148,122 L 202,102 L 256,74 L 310,94 L 364,108 L 418,116 L 472,109 L 526,114 L 580,111 L 628,113"></path>
+
+                  <!-- Peak Marker -->
+                  <circle id="cpu-peak-dot" cx="256" cy="74" r="4" class="text-light-primary fill-light-surface-container-lowest" stroke="currentColor" stroke-width="2"></circle>
+                </svg>
+              </div>
+              <div class="flex items-center justify-between pl-gutter-xl pr-gutter-xs text-light-on-surface-variant font-mono text-mono-sm tabular-nums">
+                <span data-design-text-token="mono-sm">12:25</span>
+                <span data-design-text-token="mono-sm">12:38</span>
+                <span data-design-text-token="mono-sm">12:50</span>
+                <span data-design-text-token="mono-sm">13:02</span>
+                <span data-design-text-token="mono-sm">13:15</span>
+                <span data-design-text-token="mono-sm">13:23</span>
+              </div>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Peak CPU: <strong class="font-medium text-light-on-surface">68.2%</strong> at 12:42 (deploy #482 build spike)</span>
+              <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" class="font-label text-label-md text-light-secondary hover:underline">
+                <span data-design-text-token="label-md">Inspect build #482</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Right: Network & Disk I/O + Per-Node Breakdown (5 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Per-node load &amp; I/O</h2>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Live CPU, memory, and disk saturation</span>
+              </div>
+              <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" class="font-label text-label-md text-light-secondary hover:underline">
+                <span data-design-text-token="label-md">Manage nodes</span>
+              </a>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Node 1: fra-hetzner-01 -->
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">fra-hetzner-01</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">EU-Central</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Load 1.42 · 288 Mbps</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">38.4%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-primary rounded-full" style="width: 38.4%;"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RAM</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">58.1%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-secondary rounded-full" style="width: 58.1%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Node 2: nyc-do-02 -->
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="inline-block w-2 h-2 rounded-full bg-warning"></span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">nyc-do-02</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">US-East</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Load 2.84 · 216 Mbps</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">61.2%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-primary rounded-full" style="width: 61.2%;"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RAM</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-warning tabular-nums">79.4%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-warning rounded-full" style="width: 79.4%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Node 3: sgp-vultr-01 -->
+              <div class="p-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="inline-block w-2 h-2 rounded-full bg-success"></span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">sgp-vultr-01</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">AP-South</span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Load 1.26 · 144 Mbps</span>
+                </div>
+                <div class="grid grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">CPU</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">34.8%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-primary rounded-full" style="width: 34.8%;"></div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex justify-between">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RAM</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">49.7%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                      <div class="h-full bg-light-secondary rounded-full" style="width: 49.7%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Active Resource Alerts & Threshold Rules -->
+        <section aria-label="Resource alerts and thresholds" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="h-full rounded-md bg-warning-container border border-light-outline-variant p-gutter-md flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-on-warning-container shrink-0" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">High memory pressure · worker-billing</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container tabular-nums">3.45 / 4.00 GB (86.4%) on nyc-do-02 · 8m ago</span>
+              </div>
+            </div>
+            <a href="../service-build-resources/Service%20Detail%20-%20Build%20%26%20Resources.html" class="font-label text-label-sm text-on-warning-container underline shrink-0">
+              <span data-design-text-token="label-sm">Adjust limit</span>
+            </a>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">CPU saturation guard</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Alert when CPU &gt; 85% for 5m · Webhook &amp; Slack</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container shrink-0">Armed</span>
+          </article>
+
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">NVMe volume &amp; OOM watchdog</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Alert when Disk &gt; 80% or OOM event detected</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container shrink-0">Armed</span>
+          </article>
+        </section>
+
+        <!-- Per-Container Resource Consumption Table -->
+        <section aria-label="Container resource consumption" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <header class="px-gutter-md py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Container resource consumption</h2>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Live cgroup v2 telemetry for 8 active containers across ecommerce-core and shared data services.</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div role="group" aria-label="Filter containers" class="inline-flex items-center p-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs">
+                <button type="button" data-filter="all" aria-pressed="true" class="container-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+                  <span data-design-text-token="label-sm">All (8)</span>
+                </button>
+                <button type="button" data-filter="warn" class="container-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="label-sm">Warnings (1)</span>
+                </button>
+              </div>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Export CSV</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Container / Service</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Node</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">CPU %</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Memory RSS / Limit</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Net RX / TX</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Disk R / W</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Status</span></th>
+                </tr>
+              </thead>
+              <tbody id="container-rows" class="divide-y divide-light-outline-variant">
+                <tr data-node="fra-hetzner-01" data-status="healthy" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-detail/Service%20Detail.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">api-gateway</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">svc_a84f91 · ecommerce-core</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">fra-hetzner-01</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">32.4%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 32.4%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">1.84 / 4.00 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">142 / 98 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">14 / 6 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr data-node="nyc-do-02" data-status="warn" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-build-resources/Service%20Detail%20-%20Build%20%26%20Resources.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">worker-billing</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">svc_c19d04 · ecommerce-core</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">nyc-do-02</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">58.9%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 58.9%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-warning tabular-nums"><span data-design-text-token="mono-sm">3.45 / 4.00 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">48 / 31 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">22 / 19 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-warning-container text-on-warning-container">High Mem</span>
+                  </td>
+                </tr>
+
+                <tr data-node="fra-hetzner-01" data-status="healthy" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-detail/Service%20Detail.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">web-storefront</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">svc_b72e11 · ecommerce-core</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">fra-hetzner-01</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">24.1%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 24.1%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">1.12 / 2.00 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">96 / 64 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">6 / 2 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr data-node="fra-hetzner-01" data-status="healthy" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-detail/Service%20Detail.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">pg-primary</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">PostgreSQL 16 · Managed DB</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">fra-hetzner-01</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">41.6%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 41.6%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">11.4 / 16.0 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">38 / 29 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">52 / 34 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr data-node="nyc-do-02" data-status="healthy" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-detail/Service%20Detail.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">redis-session</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Redis 7.4 · In-memory cache</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">nyc-do-02</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">14.2%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 14.2%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">2.38 / 4.00 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">24 / 19 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">1 / 3 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr data-node="sgp-vultr-01" data-status="healthy" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-detail/Service%20Detail.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">minio-assets</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">S3 Object Store · Media</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">sgp-vultr-01</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">18.7%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 18.7%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">2.90 / 8.00 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">28 / 11 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">15 / 8 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr data-node="sgp-vultr-01" data-status="healthy" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-detail/Service%20Detail.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">auth-proxy</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">OAuth2 &amp; JWT Edge</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">sgp-vultr-01</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">9.5%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 9.5%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.42 / 1.00 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">18 / 4 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">1 / 0 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Healthy</span>
+                  </td>
+                </tr>
+
+                <tr data-node="sgp-vultr-01" data-status="healthy" class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../service-detail/Service%20Detail.html" class="flex flex-col">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary">docs-portal</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Static SSR · Next.js</span>
+                    </a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary hover:underline">sgp-vultr-01</a>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums w-12">6.3%</span>
+                      <div class="w-16 h-1.5 rounded-full bg-light-surface-container overflow-hidden">
+                        <div class="h-full bg-light-primary rounded-full" style="width: 6.3%;"></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums"><span data-design-text-token="mono-sm">0.38 / 1.00 GB</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">8 / 1 Mbps</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant tabular-nums"><span data-design-text-token="mono-sm">1 / 0 MB/s</span></td>
+                  <td class="px-gutter-md py-gutter-sm">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container">Healthy</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rangePresets = {
+        '15m': { label: 'Last 15 minutes · 5s sampling interval', cpu: '46.2%', ram: '62.8%', disk: '198', net: '684' },
+        '1h':  { label: 'Last 60 minutes · 10s sampling interval', cpu: '44.8%', ram: '62.4%', disk: '184', net: '648' },
+        '6h':  { label: 'Last 6 hours · 1m sampling interval', cpu: '41.5%', ram: '61.0%', disk: '162', net: '590' },
+        '24h': { label: 'Last 24 hours · 5m sampling interval', cpu: '38.9%', ram: '59.4%', disk: '148', net: '512' },
+        '7d':  { label: 'Last 7 days · 30m sampling interval', cpu: '36.4%', ram: '57.8%', disk: '136', net: '478' }
+      };
+
+      const rangeBtns = document.querySelectorAll('.range-btn');
+      const windowLabel = document.getElementById('chart-window-label');
+      const kpiCpu = document.getElementById('kpi-cpu-val');
+      const kpiCpuBar = document.getElementById('kpi-cpu-bar');
+      const kpiRam = document.getElementById('kpi-ram-val');
+      const kpiRamBar = document.getElementById('kpi-ram-bar');
+      const kpiDisk = document.getElementById('kpi-disk-val');
+      const kpiNet = document.getElementById('kpi-net-val');
+
+      rangeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const r = btn.getAttribute('data-range');
+          const preset = rangePresets[r];
+          if (!preset) return;
+          rangeBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'range-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'range-btn px-gutter-sm py-gutter-xs rounded font-mono text-mono-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change';
+          if (windowLabel) windowLabel.textContent = preset.label;
+          if (kpiCpu) kpiCpu.textContent = preset.cpu;
+          if (kpiCpuBar) kpiCpuBar.style.width = preset.cpu;
+          if (kpiRam) kpiRam.textContent = preset.ram;
+          if (kpiRamBar) kpiRamBar.style.width = preset.ram;
+          if (kpiDisk) kpiDisk.textContent = preset.disk;
+          if (kpiNet) kpiNet.textContent = preset.net;
+        });
+      });
+
+      const nodeFilter = document.getElementById('node-filter');
+      const rows = document.querySelectorAll('#container-rows tr');
+      const filterBtns = document.querySelectorAll('.container-filter-btn');
+      let activeStatusFilter = 'all';
+
+      function applyTableFilters() {
+        const selectedNode = nodeFilter ? nodeFilter.value : 'all';
+        rows.forEach(function (row) {
+          const matchesNode = selectedNode === 'all' || row.getAttribute('data-node') === selectedNode;
+          const matchesStatus = activeStatusFilter === 'all' || row.getAttribute('data-status') === activeStatusFilter;
+          row.hidden = !(matchesNode && matchesStatus);
+        });
+      }
+
+      if (nodeFilter) {
+        nodeFilter.addEventListener('change', applyTableFilters);
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeStatusFilter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'container-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'container-filter-btn px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant';
+          applyTableFilters();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

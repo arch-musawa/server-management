@@ -1,0 +1,645 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects &amp; Deployments Overview — Dockyard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'terminal-surface': '#0F172A',
+        'on-terminal-surface': '#E2E8F0',
+        'terminal-muted': '#94A3B8',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#316BF3',
+        'light-on-secondary-container': '#FEFCFF',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006C63',
+        'light-on-tertiary-container': '#97EADE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#CDD7FF',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#006C63',
+        'dark-on-tertiary-container': '#97EADE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Rail -->
+    <aside class="w-full lg:w-[220px] shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand & Workspace -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Dockyard</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant">v2.8</span>
+        </div>
+
+        <div class="px-gutter-sm py-gutter-sm rounded bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">acme-prod</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">3 nodes · EU/US/AP</span>
+          </div>
+          <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">unfold_more</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../projects-overview/Projects%20%26%20Deployments%20Overview.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">deployed_code</span>
+            <span data-design-text-token="label-lg">Projects &amp; Deploys</span>
+          </a>
+          <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Build Logs</span>
+          </a>
+          <a href="../templates-databases/One-Click%20Templates%20%26%20Databases.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+            <span data-design-text-token="label-lg">Templates &amp; DBs</span>
+          </a>
+          <a href="../server-nodes/Server%20Nodes%20%26%20Docker%20Resources.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg">Server Nodes</span>
+          </a>
+          <a href="../resource-monitoring/Resource%20Monitoring%20%26%20Telemetry.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">monitoring</span>
+            <span data-design-text-token="label-lg">Monitoring</span>
+          </a>
+          <a href="../domains-ssl/Domains%20%26%20SSL.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Domains &amp; SSL</span>
+          </a>
+          <a href="../env-secrets/Env%20%26%20Secrets.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Env &amp; Secrets</span>
+          </a>
+          <a href="../cron-jobs/Scheduled%20Jobs%20%26%20Cron.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Cron &amp; Jobs</span>
+          </a>
+          <a href="../backups-recovery/Backups%20%26%20Recovery.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">backup</span>
+            <span data-design-text-token="label-lg">Backups</span>
+          </a>
+          <a href="../settings/Workspace%20Settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Cluster & Operator Footer -->
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-md border-t border-light-outline-variant">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Cluster healthy" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">3/3 nodes online</span>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Traefik v3</span>
+        </div>
+        <a href="../account-security/Account%20%26%20Security%20Settings.html" class="flex items-center gap-gutter-sm pt-gutter-xs rounded hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <div class="w-7 h-7 rounded-full bg-light-surface-container flex items-center justify-center border border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">MC</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Maya Chen</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Platform Lead</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Breadcrumb & Command Bar -->
+      <header class="sticky top-0 z-20 min-h-[56px] border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">acme-prod</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-outline">/</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Projects &amp; deployments</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface text-light-on-surface-variant min-w-[260px]">
+            <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">search</span>
+            <input type="text" placeholder="Search services, commits, nodes..." aria-label="Search services, commits, or nodes" class="w-full bg-transparent border-none p-0 text-body-sm text-light-on-surface placeholder:text-light-outline focus:ring-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant">⌘K</span>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">New project</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Page Title & Quick Actions -->
+        <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Projects &amp; deployments</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Git-push previews, production rollouts, and bare-metal node health across acme-prod.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Connect Git repo</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Top KPI Strip -->
+        <section aria-label="Cluster summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Active services</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">deployed_code</span>
+            </header>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">18 running</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">13 production · 5 previews</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Deployments (24h)</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">bolt</span>
+            </header>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">42 builds</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">97.6% pass · avg 1m 18s</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">Cluster capacity</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">memory</span>
+            </header>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">34% CPU</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">18.4 GB / 64 GB RAM used</p>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">TLS &amp; Routing</h2>
+              <span class="material-symbols-outlined text-title-lg text-light-outline" aria-hidden="true">verified_user</span>
+            </header>
+            <div>
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">24 domains</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Traefik v3 · Let&#39;s Encrypt</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Active Projects Grid -->
+        <section aria-label="Production services" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Services</h2>
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter by server node">
+              <button type="button" data-node-filter="all" class="node-chip px-gutter-sm py-gutter-xs rounded-full bg-light-on-surface text-light-surface-container-lowest font-label text-label-sm transition-colors duration-state-change">All nodes</button>
+              <button type="button" data-node-filter="fra-hetzner-01" class="node-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm transition-colors duration-state-change">fra-hetzner-01</button>
+              <button type="button" data-node-filter="nyc-do-02" class="node-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm transition-colors duration-state-change">nyc-do-02</button>
+              <button type="button" data-node-filter="sgp-vultr-01" class="node-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-mono text-mono-sm transition-colors duration-state-change">sgp-vultr-01</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Project 1 -->
+            <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" data-node="fra-hetzner-01" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-secondary transition-colors duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">api-gateway</h3>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">api.dockyard.dev</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">main · a84f91c</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">fra-hetzner-01 · 4m ago</span>
+              </div>
+            </a>
+
+            <!-- Project 2 -->
+            <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" data-node="nyc-do-02" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-secondary transition-colors duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">web-storefront</h3>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">pr-482.shop.dockyard.dev</p>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Building</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">feat/checkout · 3c91d04</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">nyc-do-02 · 44s</span>
+              </div>
+            </a>
+
+            <!-- Project 3 -->
+            <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" data-node="fra-hetzner-01" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-secondary transition-colors duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">worker-billing</h3>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">internal:8080 (private)</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">main · 9f20e1b</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">fra-hetzner-01 · 19m ago</span>
+              </div>
+            </a>
+
+            <!-- Project 4 -->
+            <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" data-node="sgp-vultr-01" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-secondary transition-colors duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">docs-portal</h3>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">docs.dockyard.dev</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">main · 71b4a02</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">sgp-vultr-01 · 1h ago</span>
+              </div>
+            </a>
+
+            <!-- Project 5 -->
+            <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" data-node="nyc-do-02" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-secondary transition-colors duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">auth-proxy</h3>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">auth.dockyard.dev</p>
+                </div>
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Failed</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">fix/oauth · 5d18c77</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">nyc-do-02 · 2h ago</span>
+              </div>
+            </a>
+
+            <!-- Project 6 -->
+            <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" data-node="sgp-vultr-01" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="project-card h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-secondary transition-colors duration-state-change">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">analytics-ingest</h3>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">ingest.dockyard.dev</p>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                </span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">main · c02e88a</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">sgp-vultr-01 · 3h ago</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Recent Deployments & Instant Rollback Table -->
+        <section aria-label="Recent deployments" class="flex flex-col gap-gutter-md">
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant">
+              <div role="tablist" aria-label="Deployment environment filter" class="flex items-center gap-gutter-lg">
+                <button role="tab" type="button" data-env-tab="all" aria-selected="true" class="env-tab pb-gutter-sm border-b-2 border-light-primary text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">All deployments</span>
+                </button>
+                <button role="tab" type="button" data-env-tab="production" aria-selected="false" class="env-tab pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Production</span>
+                </button>
+                <button role="tab" type="button" data-env-tab="preview" aria-selected="false" class="env-tab pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Previews</span>
+                </button>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant pb-gutter-sm tabular-nums">Showing 5 recent releases</span>
+            </div>
+
+            <!-- COMPONENT: table-interactive -->
+            <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Service</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Environment</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Commit</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Target Node</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Duration</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr data-env="preview" class="deploy-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">web-storefront</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-secondary">Preview #482</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">feat/checkout · 3c91d04</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">nyc-do-02</span></td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Building</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0m 44s</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Stream logs</span>
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr data-env="production" class="deploy-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">api-gateway</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface">Production</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">main · a84f91c</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">fra-hetzner-01</span></td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1m 12s</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rollback</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-env="production" class="deploy-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">worker-billing</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface">Production</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">main · 9f20e1b</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">fra-hetzner-01</span></td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1m 38s</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rollback</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <tr data-env="preview" class="deploy-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">auth-proxy</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-secondary">Preview #479</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">fix/oauth · 5d18c77</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">nyc-do-02</span></td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-light-error" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Failed</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0m 29s</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <a href="../build-logs/Live%20Build%20%26%20Deployment%20Logs.html" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Inspect error</span>
+                      </a>
+                    </td>
+                  </tr>
+
+                  <tr data-env="production" class="deploy-row hover:bg-light-surface-container-low transition-colors duration-state-change">
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">docs-portal</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface">Production</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">main · 71b4a02</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">sgp-vultr-01</span></td>
+                    <td class="px-gutter-md py-gutter-sm">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ready</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0m 51s</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right">
+                      <button type="button" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rollback</span>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const nodeButtons = document.querySelectorAll('.node-chip');
+      const projectCards = document.querySelectorAll('.project-card');
+      nodeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-node-filter');
+          nodeButtons.forEach((b) => {
+            b.classList.remove('bg-light-on-surface', 'text-light-surface-container-lowest');
+            b.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-on-surface', 'text-light-surface-container-lowest');
+          btn.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface-variant');
+          projectCards.forEach((card) => {
+            const matches = target === 'all' || card.getAttribute('data-node') === target;
+            card.hidden = !matches;
+          });
+        });
+      });
+
+      const envTabs = document.querySelectorAll('.env-tab');
+      const deployRows = document.querySelectorAll('.deploy-row');
+      envTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const env = tab.getAttribute('data-env-tab');
+          envTabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-light-primary', 'text-light-on-surface');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-light-primary', 'text-light-on-surface');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          deployRows.forEach((row) => {
+            const matches = env === 'all' || row.getAttribute('data-env') === env;
+            row.hidden = !matches;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

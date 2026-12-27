@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Project Sheet — Dockyard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'terminal-surface': '#0F172A',
+        'on-terminal-surface': '#E2E8F0',
+        'terminal-muted': '#94A3B8',
+        'light-primary': '#95002A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE123C',
+        'light-on-primary-container': '#FFD0D2',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#316BF3',
+        'light-on-secondary-container': '#FEFCFF',
+        'light-tertiary': '#00524B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006C63',
+        'light-on-tertiary-container': '#97EADE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#FFB2B7',
+        'dark-primary': '#FFB2B7',
+        'dark-on-primary': '#67001B',
+        'dark-primary-container': '#BE123C',
+        'dark-on-primary-container': '#FFD0D2',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#CDD7FF',
+        'dark-tertiary': '#82D5CA',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#006C63',
+        'dark-on-tertiary-container': '#97EADE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#BB0F3A',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Background Shell Preview (Muted Context) -->
+    <aside class="w-full lg:w-[220px] shrink-0 border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between lg:min-h-[1024px] opacity-60" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-7 h-7 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">deployed_code</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Dockyard</span>
+        </div>
+        <nav aria-label="Background navigation" class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">deployed_code</span>
+            <span data-design-text-token="label-lg">Projects &amp; Deploys</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+            <span data-design-text-token="label-lg">Build Logs</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+            <span data-design-text-token="label-lg">Templates &amp; DBs</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-lg">Server Nodes</span>
+          </div>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 opacity-50">
+      <header class="min-h-[56px] border-b border-light-outline-variant bg-light-surface-container-lowest px-gutter-lg py-gutter-sm flex items-center justify-between">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">acme-prod / Projects &amp; deployments</span>
+      </header>
+      <main class="p-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div class="h-32 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md"></div>
+        <div class="h-32 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md"></div>
+        <div class="h-32 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md"></div>
+      </main>
+    </div>
+
+    <!-- Scrim + Right-Aligned Sheet -->
+    <div class="fixed inset-0 z-20 bg-light-inverse-surface/40" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 top-0 min-h-[1024px] z-30 flex justify-end pointer-events-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <section role="dialog" aria-modal="true" aria-labelledby="add-project-title" class="pointer-events-auto w-full max-w-[560px] min-h-[1024px] bg-light-surface-container-lowest border-l border-light-outline-variant flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <!-- Sheet Header -->
+        <div class="p-gutter-lg border-b border-light-outline-variant flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">acme-prod workspace</span>
+            <h1 id="add-project-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Create new project</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Group related services, shared environment variables, and private Docker networks under one project.</p>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <a href="../projects-overview/Projects%20%26%20Deployments%20Overview.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close sheet" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <!-- Sheet Form Body -->
+        <form class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+          <!-- Project Identity -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="proj-name" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Project name</label>
+              <input id="proj-name" type="text" value="ecommerce-core" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-secondary focus:ring-0">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Used for internal DNS: <span class="font-mono text-mono-sm text-light-secondary">*.ecommerce-core.internal</span></span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="proj-desc" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Description</label>
+              <textarea id="proj-desc" rows="2" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:ring-0">Storefront, checkout API, billing workers, and primary Postgres cluster.</textarea>
+            </div>
+          </div>
+
+          <!-- Environments Preset -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Initial environments</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <label class="rounded border border-light-secondary bg-light-surface-container-low p-gutter-sm flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-secondary focus:ring-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Production</span>
+              </label>
+              <label class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-secondary focus:ring-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Staging</span>
+              </label>
+              <label class="rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-sm flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-secondary focus:ring-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">PR Previews</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Default Placement & Network -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="proj-node" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Default target server node</label>
+              <select id="proj-node" class="w-full rounded border border-light-outline-variant bg-light-surface px-gutter-sm py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+                <option value="fra-hetzner-01">fra-hetzner-01 (Frankfurt · 38% CPU · 11.4/32 GB)</option>
+                <option value="nyc-do-02">nyc-do-02 (New York · 46% CPU · 7.8/16 GB)</option>
+                <option value="sgp-vultr-01">sgp-vultr-01 (Singapore · 21% CPU · 3.5/16 GB)</option>
+              </select>
+            </div>
+
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Isolated Docker bridge network</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Automatically creates <span class="font-mono text-mono-sm">ecommerce-core-net</span> with internal DNS discovery.</span>
+              </div>
+              <input type="checkbox" checked aria-label="Enable isolated Docker network" class="rounded border-light-outline-variant text-light-primary focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Git Provider Connection (GitHub App / GitLab / Skip) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Git provider integration (optional)</span>
+              <a href="../github-integration/GitHub%20App%20Integration.html" class="font-label text-label-sm text-light-secondary hover:underline">
+                <span data-design-text-token="label-sm">Manage integrations</span>
+              </a>
+            </div>
+
+            <div role="radiogroup" aria-label="Project Git provider" class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" data-proj-git="github-app" aria-checked="true" role="radio" class="proj-git-btn rounded border border-light-secondary bg-light-surface-container-low px-gutter-sm py-gutter-sm flex items-center justify-between gap-gutter-xs text-left">
+                <div class="flex items-center gap-gutter-xs min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-light-secondary shrink-0" aria-hidden="true">hub</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">GitHub App</span>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-success shrink-0" title="Connected"></span>
+              </button>
+              <button type="button" data-proj-git="gitlab" aria-checked="false" role="radio" class="proj-git-btn rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm flex items-center justify-between gap-gutter-xs text-left hover:bg-light-surface-container-low">
+                <div class="flex items-center gap-gutter-xs min-w-0">
+                  <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">merge</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">GitLab</span>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-success shrink-0" title="Connected"></span>
+              </button>
+              <button type="button" data-proj-git="none" aria-checked="false" role="radio" class="proj-git-btn rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-sm flex items-center gap-gutter-xs text-left hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant shrink-0" aria-hidden="true">close</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Add later</span>
+              </button>
+            </div>
+
+            <div id="proj-git-panel-github-app" class="proj-git-panel rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Dockyard Cloud Builder · <span class="font-mono">acme-commerce</span></span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Auto-syncs 14 repositories and PR preview webhooks.</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">Connected</span>
+            </div>
+
+            <div id="proj-git-panel-gitlab" hidden class="proj-git-panel rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">GitLab Group · <span class="font-mono">gitlab.com/acme-infra</span></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">Connected</span>
+              </div>
+              <select aria-label="GitLab instance" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-secondary focus:ring-0">
+                <option value="gitlab.com/acme-infra">gitlab.com/acme-infra (SaaS)</option>
+                <option value="git.acme.internal/platform">git.acme.internal/platform (Self-hosted)</option>
+              </select>
+            </div>
+
+            <div id="proj-git-panel-none" hidden class="proj-git-panel rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">You can link a GitHub App, GitLab group, or Docker registry per service later.</span>
+            </div>
+          </div>
+        </form>
+
+        <!-- Sheet Footer Actions -->
+        <div class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+          <a href="../projects-overview/Projects%20%26%20Deployments%20Overview.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </a>
+
+          <a href="../project-detail/Project%20Detail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create project</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.proj-git-btn');
+      const panels = document.querySelectorAll('.proj-git-panel');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-proj-git');
+          btns.forEach((b) => {
+            b.setAttribute('aria-checked', 'false');
+            b.classList.remove('border-light-secondary', 'bg-light-surface-container-low');
+            b.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.add('border-light-secondary', 'bg-light-surface-container-low');
+          btn.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          panels.forEach((p) => {
+            p.hidden = p.id !== 'proj-git-panel-' + target;
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
