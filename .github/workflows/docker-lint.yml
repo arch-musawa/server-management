@@ -1,0 +1,46 @@
+name: Docker Lint
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "Dockerfile.*"
+      - "docker-compose*.yml"
+      - "nginx.conf"
+      - ".dockerignore"
+      - ".github/workflows/docker-lint.yml"
+  pull_request:
+    paths:
+      - "Dockerfile.*"
+      - "docker-compose*.yml"
+      - "nginx.conf"
+      - ".dockerignore"
+      - ".github/workflows/docker-lint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  hadolint:
+    name: Lint Dockerfiles & Compose
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Lint Dockerfile.api
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile.api
+          failure-threshold: warning
+          ignore: DL3018
+
+      - name: Lint Dockerfile.web
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile.web
+          failure-threshold: warning
+          ignore: DL3018
+
+      - name: Validate docker-compose.yml
+        run: docker compose -f docker-compose.yml config --quiet

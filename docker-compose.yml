@@ -1,0 +1,112 @@
+name: scace
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: scace-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-scace}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-scace_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-scace}
+    ports:
+      - "${SQL_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 stores versioned data inside /var/lib/postgresql
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-scace} -d ${POSTGRES_DB:-scace}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+    networks:
+      - scace-net
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: scace-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    networks:
+      - scace-net
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: scace-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      REQUIRE_HEALTHY_DEPS: "true"
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-scace}:${POSTGRES_PASSWORD:-scace_dev_password}@postgres:5432/${POSTGRES_DB:-scace}}
+      SQL_HOST: postgres
+      SQL_PORT: "5432"
+      SQL_USER: ${POSTGRES_USER:-scace}
+      SQL_PASSWORD: ${POSTGRES_PASSWORD:-scace_dev_password}
+      SQL_ADMIN_USER: ${POSTGRES_USER:-scace}
+      SQL_ADMIN_PASSWORD: ${POSTGRES_PASSWORD:-scace_dev_password}
+      SQL_DB_NAME: ${POSTGRES_DB:-scace}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GITLAB_CLIENT_ID: ${GITLAB_CLIENT_ID:-}
+      GITLAB_CLIENT_SECRET: ${GITLAB_CLIENT_SECRET:-}
+      GITLAB_BASE_URL: ${GITLAB_BASE_URL:-https://gitlab.com}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+    networks:
+      - scace-net
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: scace-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/healthz || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    networks:
+      - scace-net
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  scace-net:
+    driver: bridge

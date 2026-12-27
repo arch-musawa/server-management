@@ -1,0 +1,186 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  POSTGRES_USER: scace
+  POSTGRES_PASSWORD: scace_ci_password
+  POSTGRES_DB: scace
+
+jobs:
+  lint-and-build:
+    name: Typecheck, Lint & Web Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: TypeScript typecheck / lint
+        run: npm run lint
+
+      - name: Validate Docker Compose syntax
+        run: docker compose config --quiet
+
+      - name: Build frontend bundle
+        run: npm run build
+
+      - name: Verify build output
+        run: test -f dist/index.html
+
+  tests:
+    name: Unit & Integration Tests (Postgres 18 + Redis)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: ${{ env.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
+          POSTGRES_DB: ${{ env.POSTGRES_DB }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U scace -d scace"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7.4-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=10
+
+    env:
+      DATABASE_URL: postgres://scace:scace_ci_password@127.0.0.1:5432/scace
+      REDIS_URL: redis://127.0.0.1:6379
+      EXPECT_POSTGRES_MAJOR: "18"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Push Drizzle schema to PostgreSQL 18
+        run: npm run db:push
+
+      - name: Run unit and integration test suite
+        run: npm test
+
+  docker-build-and-smoke:
+    name: Docker Build & Smoke Tests
+    runs-on: ubuntu-latest
+    needs: [lint-and-build, tests]
+    env:
+      DATABASE_URL: postgres://scace:scace_ci_password@postgres:5432/scace
+      REDIS_URL: redis://redis:6379
+      API_PORT: "3000"
+      WEB_PORT: "8080"
+      APP_URL: http://127.0.0.1:8080
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build API image (smoke check)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          push: false
+          load: true
+          tags: scace-api:ci
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,mode=max,scope=api
+
+      - name: Build Web image (smoke check)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.web
+          push: false
+          load: true
+          tags: scace-web:ci
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,mode=max,scope=web
+
+      - name: Install dependencies for smoke test runner
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Start full Docker Compose stack
+        run: docker compose up -d --build --wait --wait-timeout 120
+
+      - name: Push schema into Compose PostgreSQL 18 container
+        env:
+          DATABASE_URL: postgres://scace:scace_ci_password@127.0.0.1:5432/scace
+        run: npm run db:push
+
+      - name: Run end-to-end smoke tests (API + Web proxy + Postgres 18 + Redis)
+        env:
+          SMOKE_API_URL: http://127.0.0.1:3000
+          SMOKE_WEB_URL: http://127.0.0.1:8080
+          REQUIRE_HEALTHY_DEPS: "true"
+          EXPECT_POSTGRES_MAJOR: "18"
+        run: npm run test:smoke
+
+      - name: Print Docker Compose logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail=200
+
+      - name: Tear down Docker Compose stack
+        if: always()
+        run: docker compose down -v --remove-orphans

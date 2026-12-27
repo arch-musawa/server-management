@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "NODE_ENV=test tsx --test tests/*.test.ts",
+    "test:smoke": "tsx tests/smoke.ts",
+    "db:push": "drizzle-kit push --config=src/db/drizzle.config.ts --force"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -26,6 +29,7 @@
     "express": "^4.21.2",
     "firebase": "^13.5.1",
     "firebase-admin": "^14.7.0",
+    "ioredis": "^6.2.0",
     "lucide-react": "^0.546.0",
     "pg": "^8.23.1",
     "react": "^19.0.1",

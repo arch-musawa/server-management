@@ -5,12 +5,15 @@ import type {
   DokployTemplateBlueprint,
   DokployTemplateSummary,
 } from '../types/scace.ts';
+import { getJsonCache, setJsonCache } from './redis.ts';
 
 const DOKPLOY_CDN = 'https://templates.dokploy.com';
 const DOKPLOY_GITHUB_RAW = 'https://raw.githubusercontent.com/Dokploy/templates/main';
 
 const CATALOG_TTL_MS = 10 * 60 * 1000;
 const BLUEPRINT_TTL_MS = 30 * 60 * 1000;
+const REDIS_CATALOG_KEY = 'scace:dokploy:catalog:v1';
+const REDIS_BLUEPRINT_PREFIX = 'scace:dokploy:blueprint:v1:';
 const MAX_BLUEPRINT_CACHE = 250;
 const SAFE_TEMPLATE_ID = /^[a-z0-9][a-z0-9._-]{0,80}$/i;
 
@@ -65,6 +68,17 @@ export async function fetchDokployCatalog(forceRefresh = false): Promise<CachedC
   const cached = g.__scaceDokployCatalogCache;
   if (!forceRefresh && cached && cached.expiresAt > Date.now()) {
     return cached.data;
+  }
+
+  if (!forceRefresh) {
+    const redisCatalog = await getJsonCache<CachedCatalog>(REDIS_CATALOG_KEY);
+    if (redisCatalog) {
+      g.__scaceDokployCatalogCache = {
+        data: redisCatalog,
+        expiresAt: Date.now() + CATALOG_TTL_MS,
+      };
+      return redisCatalog;
+    }
   }
 
   let rawList: unknown = null;
@@ -157,6 +171,7 @@ export async function fetchDokployCatalog(forceRefresh = false): Promise<CachedC
     data: catalog,
     expiresAt: Date.now() + CATALOG_TTL_MS,
   };
+  void setJsonCache(REDIS_CATALOG_KEY, catalog, Math.floor(CATALOG_TTL_MS / 1000));
 
   return catalog;
 }
@@ -454,6 +469,16 @@ export async function fetchDokployBlueprint(id: string): Promise<DokployTemplate
     return cached.data;
   }
 
+  const redisKey = `${REDIS_BLUEPRINT_PREFIX}${id}`;
+  const redisBlueprint = await getJsonCache<DokployTemplateBlueprint>(redisKey);
+  if (redisBlueprint) {
+    blueprintCache.set(id, {
+      data: redisBlueprint,
+      expiresAt: Date.now() + BLUEPRINT_TTL_MS,
+    });
+    return redisBlueprint;
+  }
+
   const [composeRes, tomlRes] = await Promise.all([
     fetchBlueprintFile(id, 'docker-compose.yml'),
     fetchBlueprintFile(id, 'template.toml'),
@@ -496,6 +521,7 @@ export async function fetchDokployBlueprint(id: string): Promise<DokployTemplate
     data: blueprint,
     expiresAt: Date.now() + BLUEPRINT_TTL_MS,
   });
+  void setJsonCache(`${REDIS_BLUEPRINT_PREFIX}${id}`, blueprint, Math.floor(BLUEPRINT_TTL_MS / 1000));
 
   return blueprint;
 }

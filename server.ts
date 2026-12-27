@@ -12,7 +12,8 @@ import {
   fetchDokployCatalog,
   isValidTemplateId,
 } from './src/server/dokployTemplates.ts';
-import { db } from './src/db/index.ts';
+import { closeRedis, pingRedis } from './src/server/redis.ts';
+import { closePostgres, db, pingPostgres } from './src/db/index.ts';
 import {
   workspaces,
   nodes,
@@ -68,8 +69,17 @@ const STATE_COOKIE_BASE = {
   path: '/auth/callback',
 };
 
-app.get('/api/health', (_req, res) => {
-  res.json({ ok: true });
+app.get('/api/health', async (_req, res) => {
+  const [postgres, redis] = await Promise.all([pingPostgres(), pingRedis()]);
+  const requireDeps = process.env['REQUIRE_HEALTHY_DEPS'] === 'true';
+  const depsOk = (!requireDeps || (postgres.connected && redis.connected));
+  res.status(depsOk ? 200 : 503).json({
+    ok: depsOk,
+    services: {
+      postgres,
+      redis,
+    },
+  });
 });
 
 /* -------------------------------------------------------------------------- */
@@ -1072,9 +1082,22 @@ async function startServer() {
   }
 
   const port = Number(process.env['PORT'] || 3000);
-  app.listen(port, '0.0.0.0', () => {
+  const server = app.listen(port, '0.0.0.0', () => {
     console.log(`Scace server listening on http://0.0.0.0:${port}`);
   });
+
+  const shutdown = (signal: string) => {
+    console.log(`Received ${signal}, shutting down Scace server...`);
+    server.close(() => {
+      void Promise.all([closeRedis(), closePostgres()]).finally(() => {
+        process.exit(0);
+      });
+    });
+    setTimeout(() => process.exit(1), 8000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
 startServer().catch((err) => {
