@@ -5,8 +5,8 @@ WORKDIR /app
 
 # Install dependencies (includes tsx for running server.ts directly)
 FROM base AS deps
-COPY package.json package-lock.json* bun.lock* ./
-RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+COPY package.json package-lock.json* bun.lock* .npmrc* ./
+RUN if [ -f package-lock.json ]; then npm ci --legacy-peer-deps --no-audit --no-fund; else npm install --legacy-peer-deps --no-audit --no-fund; fi
 
 # Build client assets so the API container can also serve fallback/meta if needed
 FROM deps AS builder
