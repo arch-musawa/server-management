@@ -21,7 +21,8 @@ export type SheetType =
   | { kind: 'deploy-template'; templateId: string; nodeName?: string; initialTab?: 'configure' | 'compose' | 'mounts' }
   | { kind: 'add-node' }
   | { kind: 'create-token' }
-  | { kind: 'manage-ssh-keys' };
+  | { kind: 'manage-ssh-keys' }
+  | { kind: 'create-org' };
 
 export interface WorkspaceInfo {
   slug: string;
@@ -104,6 +105,17 @@ export interface ServiceItem {
   updatedAge: string;
   webhookPath: string;
   imageTag: string;
+  dockerfilePath?: string;
+  composePath?: string;
+  composeYaml?: string;
+  installCommand?: string;
+  watchPaths?: string;
+  registryUrl?: string;
+  restartPolicy?: 'unless-stopped' | 'always' | 'on-failure' | 'no';
+  memReservationMb?: number;
+  gracePeriodSec?: number;
+  rollingDeploy?: boolean;
+  traefikMiddlewares?: string[];
 }
 
 export interface DeploymentItem {

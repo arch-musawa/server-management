@@ -6,6 +6,7 @@ import { createInitialScaceState } from './data/initialState.ts';
 import type {
   DeploymentItem,
   DokployTemplateSummary,
+  EnvVarItem,
   ScaceState,
   SettingsTab,
   SheetType,
@@ -29,11 +30,12 @@ import { CronJobsView } from './components/views/CronJobsView.tsx';
 import { BackupsView } from './components/views/BackupsView.tsx';
 import { SettingsView } from './components/views/SettingsView.tsx';
 import { CreateProjectSheet } from './components/sheets/CreateProjectSheet.tsx';
-import { AddServiceSheet } from './components/sheets/AddServiceSheet.tsx';
+import { AddServiceSheet, type AddServicePayload } from './components/sheets/AddServiceSheet.tsx';
 import { DeployTemplateSheet, type TemplateProvisionPayload } from './components/sheets/DeployTemplateSheet.tsx';
 import { AddNodeSheet } from './components/sheets/AddNodeSheet.tsx';
 import { CreateTokenSheet } from './components/sheets/CreateTokenSheet.tsx';
 import { ManageSshKeysSheet } from './components/sheets/ManageSshKeysSheet.tsx';
+import { CreateOrgSheet } from './components/sheets/CreateOrgSheet.tsx';
 
 function makeSeedTelemetry(): TelemetryPoint[] {
   const pts: TelemetryPoint[] = [];
@@ -55,6 +57,34 @@ function shortId(prefix: string): string {
   return `${prefix}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
+interface OrgEntry {
+  id: string;
+  state: ScaceState;
+}
+
+const ORGS_STORAGE_KEY = 'scace-orgs-v1';
+
+function loadInitialOrgs(): { orgs: OrgEntry[]; activeOrgId: string } {
+  try {
+    const raw = window.localStorage.getItem(ORGS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { orgs?: OrgEntry[]; activeOrgId?: string };
+      if (Array.isArray(parsed.orgs) && parsed.orgs.length > 0 && parsed.orgs[0]?.state?.workspace) {
+        const activeId = parsed.orgs.some((o) => o.id === parsed.activeOrgId)
+          ? (parsed.activeOrgId as string)
+          : parsed.orgs[0].id;
+        return { orgs: parsed.orgs, activeOrgId: activeId };
+      }
+    }
+  } catch {
+    // ignore storage read error
+  }
+  return {
+    orgs: [{ id: 'org_acme', state: createInitialScaceState() }],
+    activeOrgId: 'org_acme',
+  };
+}
+
 export default function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
@@ -66,12 +96,18 @@ export default function App() {
     return 'light';
   });
 
-  const [state, setState] = useState<ScaceState>(() => createInitialScaceState());
+  const initialOrgsData = useMemo(() => loadInitialOrgs(), []);
+  const [orgs, setOrgs] = useState<OrgEntry[]>(initialOrgsData.orgs);
+  const [activeOrgId, setActiveOrgId] = useState<string>(initialOrgsData.activeOrgId);
+  const [state, setState] = useState<ScaceState>(() => {
+    const found = initialOrgsData.orgs.find((o) => o.id === initialOrgsData.activeOrgId);
+    return found ? found.state : createInitialScaceState();
+  });
   const [user, setUser] = useState<User | null>(null);
   const [activeView, setActiveView] = useState<ViewId>('projects');
-  const [selectedProjectId, setSelectedProjectId] = useState<string>('proj_9f2a4c');
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('svc_a84f91');
-  const [selectedDeployId, setSelectedDeployId] = useState<string>('dep_482');
+  const [selectedProjectId, setSelectedProjectId] = useState<string>(() => state.projects[0]?.id || 'proj_9f2a4c');
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(() => state.services[0]?.id || 'svc_a84f91');
+  const [selectedDeployId, setSelectedDeployId] = useState<string>(() => state.deployments[0]?.id || 'dep_482');
   const [settingsTab, setSettingsTab] = useState<SettingsTab>('general');
   const [sheet, setSheet] = useState<SheetType>(null);
   const [servicePrefill, setServicePrefill] = useState<{
@@ -114,6 +150,33 @@ export default function App() {
       // ignore
     }
   }, [theme]);
+
+  // Persist structural workspace changes for the active organization in localStorage
+  useEffect(() => {
+    setOrgs((prev) => {
+      const next = prev.map((org) => (org.id === activeOrgId ? { ...org, state } : org));
+      try {
+        window.localStorage.setItem(ORGS_STORAGE_KEY, JSON.stringify({ orgs: next, activeOrgId }));
+      } catch {
+        // ignore quota errors
+      }
+      return next;
+    });
+  }, [
+    activeOrgId,
+    state.workspace,
+    state.projects,
+    state.services,
+    state.deployments,
+    state.envVars,
+    state.domains,
+    state.volumes,
+    state.cronJobs,
+    state.backups,
+    state.apiTokens,
+    state.sshKeys,
+    state.auditLogs,
+  ]);
 
   // Cleanup scheduled timers on unmount
   useEffect(() => {
@@ -288,6 +351,13 @@ export default function App() {
       const commitMsg = opts?.commitMsg || 'Triggered live rebuild from Scace console';
       const environment = opts?.environment || 'Production';
 
+      const noCache = Boolean(opts?.commitMsg?.toLowerCase().includes('no cache'));
+      const buildSpecLine = svc.dockerfilePath
+        ? `Using Dockerfile at ${svc.dockerfilePath} (context ${svc.rootDir || '/'})`
+        : svc.composePath
+          ? `Using Docker Compose file at ${svc.composePath}`
+          : `Detected ${svc.buildPack} build plan`;
+
       const newDep: DeploymentItem = {
         id: depId,
         releaseTag,
@@ -308,7 +378,7 @@ export default function App() {
         createdAtLabel: 'Just now',
         logs: [
           `${new Date().toISOString().slice(11, 23)} Cloning ${svc.repo} (${branch} @ ${sha})`,
-          `${new Date().toISOString().slice(11, 23)} Detected ${svc.buildPack} build plan`,
+          `${new Date().toISOString().slice(11, 23)} ${buildSpecLine}`,
         ],
       };
 
@@ -331,7 +401,9 @@ export default function App() {
           stage: 2,
           duration: '12s',
           lines: [
-            `[CACHE HIT] Restored layer cache from ${svc.nodeName} registry`,
+            noCache
+              ? `[NO CACHE] Skipping BuildKit layer cache on ${svc.nodeName}`
+              : `[CACHE HIT] Restored layer cache from ${svc.nodeName} registry`,
             `#5 [builder] Running BuildKit export for ${svc.name}:${sha}...`,
           ],
         },
@@ -478,23 +550,139 @@ export default function App() {
     void persistIfSignedIn('/api/projects', 'POST', { id, ...payload, networkName });
   };
 
-  const handleAddService = (payload: {
-    projectKey: string;
+  const handleSwitchOrg = (orgId: string) => {
+    if (orgId === activeOrgId) return;
+    const savedOrgs = orgs.map((o) => (o.id === activeOrgId ? { ...o, state } : o));
+    const target = savedOrgs.find((o) => o.id === orgId);
+    if (!target) return;
+    setOrgs(savedOrgs);
+    setActiveOrgId(orgId);
+    setState(target.state);
+    setSelectedProjectId(target.state.projects[0]?.id || '');
+    setSelectedServiceId(target.state.services[0]?.id || '');
+    setSelectedDeployId(target.state.deployments[0]?.id || '');
+    setActiveView('projects');
+    try {
+      window.localStorage.setItem(ORGS_STORAGE_KEY, JSON.stringify({ orgs: savedOrgs, activeOrgId: orgId }));
+    } catch {
+      // ignore
+    }
+    toast(`Switched to ${target.state.workspace.label}`);
+  };
+
+  const handleCreateOrg = (payload: {
     name: string;
-    sourceType: 'git' | 'docker' | 'database';
-    gitProvider: 'github' | 'gitlab' | 'url';
-    repo: string;
-    branch: string;
-    buildPack: string;
-    containerPort: number;
-    nodeName: string;
-    domain: string;
-    autoDeploy: boolean;
-    prPreviews: boolean;
-    envText: string;
+    slug: string;
+    acmeEmail: string;
+    s3Bucket: string;
+    s3Region: string;
+    includeStarterNode: boolean;
   }) => {
+    const newOrgId = shortId('org');
+    const starterNodeName = `${payload.slug}-mgr-01`;
+    const starterProjectId = shortId('proj');
+    const newState: ScaceState = {
+      workspace: {
+        slug: payload.slug,
+        label: payload.name,
+        regionSummary: payload.includeStarterNode ? `1 node · ${payload.s3Region}` : '0 nodes',
+        acmeEmail: payload.acmeEmail,
+        s3Bucket: payload.s3Bucket,
+        s3Region: payload.s3Region,
+        s3RetentionDays: 30,
+        slackWebhook: '',
+        discordWebhook: '',
+      },
+      nodes: payload.includeStarterNode
+        ? [
+            {
+              id: shortId('node'),
+              name: starterNodeName,
+              region: payload.s3Region,
+              role: 'Manager',
+              host: '10.12.0.10',
+              sshPort: 22,
+              sshUser: 'root',
+              os: 'Ubuntu 24.04',
+              status: 'Online',
+              cpuPct: 16.4,
+              ramUsedGb: 2.4,
+              ramTotalGb: 16,
+              diskUsedGb: 18,
+              diskTotalGb: 160,
+              containersCount: 1,
+              loadAvg: '0.28, 0.24, 0.19',
+              netMbps: 42,
+              diskIoMb: 12,
+            },
+          ]
+        : [],
+      projects: payload.includeStarterNode
+        ? [
+            {
+              id: starterProjectId,
+              slug: 'core-app',
+              description: `Default project for ${payload.name}.`,
+              defaultNode: starterNodeName,
+              networkName: 'core-app-net',
+              networkSubnet: '10.48.0.0/24',
+              isolatedNetwork: true,
+              environments: ['Production', 'Staging'],
+              gitProvider: 'none',
+              gitOrg: '',
+              previewsEnabled: true,
+              paused: false,
+            },
+          ]
+        : [],
+      services: [],
+      deployments: [],
+      envVars: [],
+      domains: [],
+      volumes: [],
+      cronJobs: [],
+      backups: [],
+      apiTokens: [],
+      sshKeys: [],
+      auditLogs: [
+        {
+          id: shortId('aud'),
+          actor: user?.displayName || 'Maya Chen',
+          category: 'Config',
+          action: 'Created organization',
+          target: payload.slug,
+          ip: 'Console Session',
+          timestampLabel: nowUtcLabel(),
+        },
+      ],
+    };
+
+    const nextOrgs = [
+      ...orgs.map((o) => (o.id === activeOrgId ? { ...o, state } : o)),
+      { id: newOrgId, state: newState },
+    ];
+    setOrgs(nextOrgs);
+    setActiveOrgId(newOrgId);
+    setState(newState);
+    setSelectedProjectId(payload.includeStarterNode ? starterProjectId : '');
+    setSelectedServiceId('');
+    setSelectedDeployId('');
+    setActiveView('projects');
+    try {
+      window.localStorage.setItem(ORGS_STORAGE_KEY, JSON.stringify({ orgs: nextOrgs, activeOrgId: newOrgId }));
+    } catch {
+      // ignore
+    }
+    toast(`Created organization ${payload.name}`);
+  };
+
+  const handleAddService = (payload: AddServicePayload) => {
     const id = shortId('svc');
     const sha = Math.random().toString(16).slice(2, 9);
+    const resolvedImageTag =
+      payload.sourceType === 'docker' || payload.sourceType === 'database'
+        ? payload.repo
+        : `${payload.name}:${sha}`;
     setState((prev) => ({
       ...prev,
       services: [
@@ -508,11 +696,21 @@ export default function App() {
           repo: payload.repo,
           branch: payload.branch,
           commitSha: sha,
-          commitMsg: 'Initial service deployment',
+          commitMsg: payload.composePath
+            ? `Deploy Compose (${payload.composePath})`
+            : payload.dockerfilePath
+              ? `Deploy Dockerfile (${payload.dockerfilePath})`
+              : 'Initial service deployment',
           buildPack: payload.buildPack,
-          rootDir: '/',
+          rootDir: payload.rootDir || '/',
+          dockerfilePath: payload.dockerfilePath,
+          composePath: payload.composePath,
+          composeYaml: payload.composeYaml,
+          registryUrl: payload.registryUrl,
+          installCommand: '',
           buildCommand: '',
           startCommand: '',
+          watchPaths: '',
           containerPort: payload.containerPort,
           nodeName: payload.nodeName,
           domain: payload.domain,
@@ -523,18 +721,33 @@ export default function App() {
           cpuUsed: 0.2,
           memLimitMb: 1024,
           memUsedMb: 256,
-          healthPath: '/healthz',
+          memReservationMb: 512,
+          restartPolicy: 'unless-stopped',
+          healthPath: payload.sourceType === 'database' ? `tcp://${payload.containerPort}` : '/healthz',
           healthInterval: '10s / 3s',
           healthRetries: 3,
+          gracePeriodSec: 30,
           autoDeploy: payload.autoDeploy,
           prPreviews: payload.prPreviews,
+          rollingDeploy: true,
+          traefikMiddlewares: ['security-headers', 'compress-gzip'],
           uptime: 'Starting',
           updatedAge: 'Just now',
           webhookPath: `/api/hooks/${id}`,
-          imageTag: `${payload.name}:${sha}`,
+          imageTag: resolvedImageTag,
         },
       ],
     }));
+    const quickEnvLines = payload.envText
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l && l.includes('='));
+    quickEnvLines.forEach((line) => {
+      const idx = line.indexOf('=');
+      const k = line.slice(0, idx).trim();
+      const v = line.slice(idx + 1).trim();
+      if (k) handleAddEnvVar(k, v, 'Runtime', 'service', payload.projectKey, payload.name);
+    });
     appendAudit('Deploy', 'Created service', payload.name);
     toast(`Deploying ${payload.name} on ${payload.nodeName}`);
     void persistIfSignedIn('/api/services', 'POST', { id, ...payload });
@@ -861,6 +1074,38 @@ export default function App() {
     });
   };
 
+  const handleUpdateEnvVar = (
+    envId: string,
+    patch: Partial<Pick<EnvVarItem, 'keyName' | 'secretValue' | 'scope'>>,
+  ) => {
+    const target = state.envVars.find((e) => e.id === envId);
+    const nextValue = patch.secretValue !== undefined ? patch.secretValue : target?.secretValue ?? '';
+    const nextMasked =
+      patch.secretValue !== undefined
+        ? nextValue.length > 6
+          ? `${nextValue.slice(0, 4)}••••••••`
+          : '••••••••'
+        : target?.valueMasked ?? '••••••••';
+
+    setState((prev) => ({
+      ...prev,
+      envVars: prev.envVars.map((e) =>
+        e.id === envId
+          ? {
+              ...e,
+              ...(patch.keyName !== undefined ? { keyName: patch.keyName } : {}),
+              ...(patch.scope !== undefined ? { scope: patch.scope } : {}),
+              ...(patch.secretValue !== undefined ? { secretValue: nextValue, valueMasked: nextMasked } : {}),
+              updatedLabel: 'Updated just now',
+            }
+          : e,
+      ),
+    }));
+    appendAudit('Security', 'Updated env variable', patch.keyName || target?.keyName || envId);
+    toast(`Updated ${patch.keyName || target?.keyName || 'secret'}`);
+    void persistIfSignedIn(`/api/env-vars/${envId}`, 'PATCH', patch);
+  };
+
   const handleSignIn = async () => {
     try {
       await signInWithGoogle();
@@ -962,6 +1207,15 @@ export default function App() {
         user={user ? { displayName: user.displayName, email: user.email } : null}
         onSignIn={handleSignIn}
         onSignOut={handleSignOut}
+        organizations={orgs.map((o) => ({
+          id: o.id,
+          slug: o.state.workspace.slug,
+          label: o.state.workspace.label,
+          regionSummary: `${o.state.nodes.length} nodes · ${o.state.projects.length} projects`,
+        }))}
+        activeOrgId={activeOrgId}
+        onSwitchOrg={handleSwitchOrg}
+        onCreateOrg={() => setSheet({ kind: 'create-org' })}
       >
         {activeView === 'projects' && (
           <ProjectsOverview
@@ -986,6 +1240,7 @@ export default function App() {
               if (first) startLiveDeployment(first.name, { commitMsg: 'Rolling Deploy All triggered' });
             }}
             onAddEnvVar={(k, v, sc) => handleAddEnvVar(k, v, sc, 'project', activeProject.id)}
+            onUpdateEnvVar={handleUpdateEnvVar}
             onDeleteEnvVar={(envId) => {
               const target = state.envVars.find((e) => e.id === envId);
               setState((prev) => ({ ...prev, envVars: prev.envVars.filter((e) => e.id !== envId) }));
@@ -1120,7 +1375,11 @@ export default function App() {
               appendAudit('Deploy', 'Restarted containers', activeService.name);
               toast(`Restarting ${activeService.name} replicas on ${activeService.nodeName}`);
             }}
-            onRedeploy={() => startLiveDeployment(activeService.name)}
+            onRedeploy={(opts) =>
+              startLiveDeployment(activeService.name, {
+                commitMsg: opts?.noCache ? 'Rebuild triggered (no cache)' : 'Redeploy triggered from console',
+              })
+            }
             onOpenLogs={(depId) => {
               if (depId) setSelectedDeployId(depId);
               setActiveView('build-logs');
@@ -1140,6 +1399,7 @@ export default function App() {
             onAddEnvVar={(k, v, sc) =>
               handleAddEnvVar(k, v, sc, 'service', activeService.projectKey, activeService.name)
             }
+            onUpdateEnvVar={handleUpdateEnvVar}
             onDeleteEnvVar={(envId) => {
               const target = state.envVars.find((e) => e.id === envId);
               setState((prev) => ({ ...prev, envVars: prev.envVars.filter((e) => e.id !== envId) }));
@@ -1147,8 +1407,25 @@ export default function App() {
               toast('Removed secret from service');
               void persistIfSignedIn(`/api/env-vars/${envId}`, 'DELETE');
             }}
-            onAddDomain={(hostname, targetService, nodeName) => {
+            onBulkImportEnv={(raw) => {
+              const lines = raw.split('\n').map((l) => l.trim()).filter((l) => l && l.includes('='));
+              lines.forEach((line) => {
+                const idx = line.indexOf('=');
+                handleAddEnvVar(
+                  line.slice(0, idx).trim(),
+                  line.slice(idx + 1).trim(),
+                  'Runtime',
+                  'service',
+                  activeService.projectKey,
+                  activeService.name,
+                );
+              });
+              toast(`Imported ${lines.length} secret(s) to ${activeService.name}`);
+            }}
+            onAddDomain={(hostname, targetService, nodeName, redirectTarget) => {
               const id = shortId('dom');
+              const isRedirect = Boolean(redirectTarget && redirectTarget.trim());
+              const routeType = isRedirect ? 'Redirect' : 'Production';
               setState((prev) => ({
                 ...prev,
                 domains: [
@@ -1159,9 +1436,9 @@ export default function App() {
                     entrypoint: 'websecure (443)',
                     tlsStatus: 'TLS 1.3 Valid',
                     nodeName,
-                    routeType: 'Production',
-                    status: '200 OK',
-                    redirectTarget: '',
+                    routeType,
+                    status: isRedirect ? '301 Redirect' : '200 OK',
+                    redirectTarget: redirectTarget?.trim() || '',
                     renewalLabel: '90 days',
                   },
                   ...prev.domains,
@@ -1174,8 +1451,15 @@ export default function App() {
                 hostname,
                 targetService,
                 nodeName,
-                routeType: 'Production',
+                routeType,
               });
+            }}
+            onDeleteDomain={(domainId) => {
+              const target = state.domains.find((d) => d.id === domainId);
+              setState((prev) => ({ ...prev, domains: prev.domains.filter((d) => d.id !== domainId) }));
+              if (target) appendAudit('Config', 'Deleted domain route', target.hostname);
+              toast('Domain route removed');
+              void persistIfSignedIn(`/api/domains/${domainId}`, 'DELETE');
             }}
             onRenewTls={() => {
               setState((prev) => ({
@@ -1249,7 +1533,10 @@ export default function App() {
             }}
             onRestartService={(svcId) => {
               const svc = state.services.find((s) => s.id === svcId);
-              if (svc) toast(`Restarting ${svc.name} on ${svc.nodeName}`);
+              if (svc) {
+                appendAudit('Deploy', 'Restarted container', svc.name);
+                toast(`Restarting ${svc.name} on ${svc.nodeName}`);
+              }
             }}
             onToast={toast}
           />
@@ -1305,6 +1592,7 @@ export default function App() {
           <EnvSecretsView
             state={state}
             onAddEnvVar={(k, v, sc) => handleAddEnvVar(k, v, sc, 'cluster')}
+            onUpdateEnvVar={handleUpdateEnvVar}
             onRotateSecret={(envId) => {
               const target = state.envVars.find((e) => e.id === envId);
               if (!target) return;
@@ -1322,6 +1610,7 @@ export default function App() {
               }));
               appendAudit('Security', 'Rotated vault secret', target.keyName);
               toast(`Rotated ${target.keyName}`);
+              void persistIfSignedIn(`/api/env-vars/${envId}`, 'PATCH', { secretValue: nextSecret });
             }}
             onDeleteEnvVar={(envId) => {
               const target = state.envVars.find((e) => e.id === envId);
@@ -1361,12 +1650,14 @@ export default function App() {
             onToggleJob={(jobId) => {
               const job = state.cronJobs.find((j) => j.id === jobId);
               if (!job) return;
+              const nextEnabled = !job.enabled;
               setState((prev) => ({
                 ...prev,
-                cronJobs: prev.cronJobs.map((j) => (j.id === jobId ? { ...j, enabled: !j.enabled } : j)),
+                cronJobs: prev.cronJobs.map((j) => (j.id === jobId ? { ...j, enabled: nextEnabled } : j)),
               }));
               appendAudit('Config', job.enabled ? 'Paused cron job' : 'Resumed cron job', job.name);
               toast(job.enabled ? `Paused ${job.name}` : `Resumed ${job.name}`);
+              void persistIfSignedIn(`/api/cron-jobs/${jobId}`, 'PATCH', { enabled: nextEnabled });
             }}
             onDeleteJob={(jobId) => {
               const job = state.cronJobs.find((j) => j.id === jobId);
@@ -1485,15 +1776,17 @@ export default function App() {
       </AppShell>
 
       {/* Slide-over sheets */}
+      <CreateOrgSheet
+        open={sheet?.kind === 'create-org'}
+        onClose={() => setSheet(null)}
+        onSubmit={handleCreateOrg}
+      />
+
       <CreateProjectSheet
         open={sheet?.kind === 'create-project'}
         state={state}
         onClose={() => setSheet(null)}
         onSubmit={handleCreateProject}
-        onManageIntegrations={() => {
-          setSettingsTab('github');
-          setActiveView('settings');
-        }}
       />
 
       <AddServiceSheet

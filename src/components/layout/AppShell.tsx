@@ -19,6 +19,8 @@ import {
   LogIn,
   LogOut,
   ChevronsUpDown,
+  Check,
+  Building2,
 } from 'lucide-react';
 import type { ViewId } from '../../types/scace.ts';
 
@@ -54,6 +56,10 @@ export function AppShell({
   user,
   onSignIn,
   onSignOut,
+  organizations = [],
+  activeOrgId,
+  onSwitchOrg,
+  onCreateOrg,
   children,
 }: {
   activeView: ViewId;
@@ -72,9 +78,14 @@ export function AppShell({
   user: { displayName: string | null; email: string | null } | null;
   onSignIn: () => void;
   onSignOut: () => void;
+  organizations?: { id: string; slug: string; label: string; regionSummary: string }[];
+  activeOrgId?: string;
+  onSwitchOrg?: (orgId: string) => void;
+  onCreateOrg?: () => void;
   children: React.ReactNode;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [orgMenuOpen, setOrgMenuOpen] = useState(false);
 
   const navMatches = (id: ViewId) => {
     if (id === 'projects') {
@@ -117,9 +128,11 @@ export function AppShell({
         </button>
       </div>
 
-      <div className="px-3 pt-3 pb-2">
+      <div className="px-3 pt-3 pb-2 relative">
         <button
-          onClick={() => onNavigate('settings')}
+          onClick={() => setOrgMenuOpen((v) => !v)}
+          aria-expanded={orgMenuOpen}
+          aria-haspopup="listbox"
           className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[5px] bg-surface-low border border-line hover:border-line-strong text-left cursor-pointer"
         >
           <div className="min-w-0">
@@ -128,6 +141,66 @@ export function AppShell({
           </div>
           <ChevronsUpDown className="w-3.5 h-3.5 text-ink-subtle shrink-0" />
         </button>
+
+        {orgMenuOpen && (
+          <>
+            <div
+              className="fixed inset-0 z-30"
+              onClick={() => setOrgMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <div
+              role="listbox"
+              aria-label="Switch organization"
+              className="absolute left-3 right-3 top-full mt-1 z-40 rounded-[6px] border border-line bg-surface shadow-xl overflow-hidden py-1"
+            >
+              <p className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-subtle">
+                Organizations
+              </p>
+              {organizations.map((org) => {
+                const isActive = org.id === activeOrgId;
+                return (
+                  <button
+                    key={org.id}
+                    type="button"
+                    role="option"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      onSwitchOrg?.(org.id);
+                      setOrgMenuOpen(false);
+                      setMobileOpen(false);
+                    }}
+                    className={`w-full px-3 py-2 flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-surface-low ${
+                      isActive ? 'bg-surface-low/70' : ''
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-ink truncate">{org.label}</p>
+                      <p className="text-[10px] font-mono text-ink-subtle truncate">
+                        {org.slug} · {org.regionSummary}
+                      </p>
+                    </div>
+                    {isActive && <Check className="w-3.5 h-3.5 text-ink shrink-0" />}
+                  </button>
+                );
+              })}
+              <div className="mt-1 pt-1 border-t border-line/70 px-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrgMenuOpen(false);
+                    setMobileOpen(false);
+                    onCreateOrg?.();
+                  }}
+                  className="w-full px-2 py-1.5 rounded-[4px] flex items-center gap-2 text-xs font-medium text-ink hover:bg-surface-low cursor-pointer"
+                >
+                  <Building2 className="w-3.5 h-3.5 text-ink-muted shrink-0" />
+                  Create organization
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-0.5" aria-label="Primary navigation">

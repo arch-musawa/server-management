@@ -11,8 +11,11 @@ import {
   PauseCircle,
   PlayCircle,
   Upload,
+  Pencil,
+  Check,
+  X,
 } from 'lucide-react';
-import type { ProjectItem, ScaceState } from '../../types/scace.ts';
+import type { EnvVarItem, ProjectItem, ScaceState } from '../../types/scace.ts';
 import { Button, Card, StatusText, InputField, SelectField, ProgressBar, ConfirmDialog } from '../ui/Primitives.tsx';
 
 export function ProjectDetailView({
@@ -22,6 +25,7 @@ export function ProjectDetailView({
   onAddService,
   onDeployAll,
   onAddEnvVar,
+  onUpdateEnvVar,
   onDeleteEnvVar,
   onBulkImportEnv,
   onRollingRestart,
@@ -39,6 +43,10 @@ export function ProjectDetailView({
   onAddService: () => void;
   onDeployAll: () => void;
   onAddEnvVar: (keyName: string, secretValue: string, scope: 'Runtime' | 'Build + Runtime') => void;
+  onUpdateEnvVar: (
+    envId: string,
+    patch: Partial<Pick<EnvVarItem, 'keyName' | 'secretValue' | 'scope'>>,
+  ) => void;
   onDeleteEnvVar: (envId: string) => void;
   onBulkImportEnv: (raw: string) => void;
   onRollingRestart: () => void;
@@ -70,6 +78,10 @@ export function ProjectDetailView({
   const [volSize, setVolSize] = useState('20');
   const [resizingVolId, setResizingVolId] = useState<string | null>(null);
   const [resizeValue, setResizeValue] = useState('');
+  const [editingEnvId, setEditingEnvId] = useState<string | null>(null);
+  const [editEnvKey, setEditEnvKey] = useState('');
+  const [editEnvVal, setEditEnvVal] = useState('');
+  const [editEnvScope, setEditEnvScope] = useState<'Runtime' | 'Build + Runtime'>('Runtime');
 
   React.useEffect(() => {
     setSlugInput(project.slug);
@@ -319,27 +331,100 @@ export function ProjectDetailView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line/70 text-xs">
-                  {projectEnvs.map((env) => (
-                    <tr key={env.id} className="hover:bg-surface-low/40">
-                      <td className="py-3 px-5 font-mono font-semibold text-ink">{env.keyName}</td>
-                      <td className="py-3 px-4 font-mono text-ink-muted max-w-[300px] truncate">
-                        {revealSecrets ? env.secretValue : env.valueMasked}
-                      </td>
-                      <td className="py-3 px-4 text-ink-muted">{env.scope}</td>
-                      <td className="py-3 px-4 text-ink-muted">{env.inheritedBy}</td>
-                      <td className="py-3 px-5 text-right whitespace-nowrap space-x-2">
-                        <span className="font-mono text-ink-subtle">{env.updatedLabel}</span>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          aria-label={`Delete ${env.keyName}`}
-                          onClick={() => onDeleteEnvVar(env.id)}
-                        >
-                          <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
+                  {projectEnvs.map((env) => {
+                    const isEditing = editingEnvId === env.id;
+                    return (
+                      <tr key={env.id} className="hover:bg-surface-low/40">
+                        <td className="py-3 px-5 font-mono font-semibold text-ink">
+                          {isEditing ? (
+                            <input
+                              value={editEnvKey}
+                              onChange={(e) => setEditEnvKey(e.target.value.toUpperCase())}
+                              className="w-full min-w-[130px] px-2 py-1 text-xs font-mono bg-canvas border border-line rounded-[4px] text-ink outline-none focus:border-secondary"
+                            />
+                          ) : (
+                            env.keyName
+                          )}
+                        </td>
+                        <td className="py-3 px-4 font-mono text-ink-muted max-w-[300px]">
+                          {isEditing ? (
+                            <input
+                              value={editEnvVal}
+                              onChange={(e) => setEditEnvVal(e.target.value)}
+                              className="w-full min-w-[160px] px-2 py-1 text-xs font-mono bg-canvas border border-line rounded-[4px] text-ink outline-none focus:border-secondary"
+                            />
+                          ) : (
+                            <span className="block truncate">{revealSecrets ? env.secretValue : env.valueMasked}</span>
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-ink-muted">
+                          {isEditing ? (
+                            <select
+                              value={editEnvScope}
+                              onChange={(e) => setEditEnvScope(e.target.value as 'Runtime' | 'Build + Runtime')}
+                              className="px-2 py-1 text-xs bg-canvas border border-line rounded-[4px] text-ink"
+                            >
+                              <option value="Runtime">Runtime</option>
+                              <option value="Build + Runtime">Build + Runtime</option>
+                            </select>
+                          ) : (
+                            env.scope
+                          )}
+                        </td>
+                        <td className="py-3 px-4 text-ink-muted">{env.inheritedBy}</td>
+                        <td className="py-3 px-5 text-right whitespace-nowrap space-x-1">
+                          {isEditing ? (
+                            <>
+                              <Button
+                                variant="primary"
+                                size="sm"
+                                onClick={() => {
+                                  if (!editEnvKey.trim()) return;
+                                  onUpdateEnvVar(env.id, {
+                                    keyName: editEnvKey.trim().toUpperCase(),
+                                    secretValue: editEnvVal,
+                                    scope: editEnvScope,
+                                  });
+                                  setEditingEnvId(null);
+                                }}
+                              >
+                                <Check className="w-3.5 h-3.5" />
+                                Save
+                              </Button>
+                              <Button variant="ghost" size="sm" onClick={() => setEditingEnvId(null)}>
+                                <X className="w-3.5 h-3.5" />
+                              </Button>
+                            </>
+                          ) : (
+                            <>
+                              <span className="font-mono text-ink-subtle mr-1">{env.updatedLabel}</span>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                aria-label={`Edit ${env.keyName}`}
+                                onClick={() => {
+                                  setEditingEnvId(env.id);
+                                  setEditEnvKey(env.keyName);
+                                  setEditEnvVal(env.secretValue);
+                                  setEditEnvScope(env.scope);
+                                }}
+                              >
+                                <Pencil className="w-3.5 h-3.5" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                aria-label={`Delete ${env.keyName}`}
+                                onClick={() => onDeleteEnvVar(env.id)}
+                              >
+                                <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                              </Button>
+                            </>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -588,17 +673,23 @@ export function ProjectDetailView({
           </Card>
 
           <Card className="p-6 space-y-4">
-            <h3 className="text-base font-semibold text-ink">Git integration &amp; preview deployments</h3>
+            <h3 className="text-base font-semibold text-ink">Preview deployments &amp; source defaults</h3>
             <div className="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-line/60">
               <div>
                 <p className="text-sm font-medium text-ink">
-                  {project.gitProvider === 'gitlab' ? 'GitLab integration' : 'GitHub App installation'}
+                  {project.gitProvider === 'gitlab'
+                    ? 'GitLab integration'
+                    : project.gitProvider === 'github'
+                      ? 'GitHub App installation'
+                      : 'Per-service source origin'}
                 </p>
                 <p className="text-xs font-mono text-ink-subtle">
-                  {project.gitOrg} (Webhook active · TLS verified)
+                  {project.gitProvider === 'none'
+                    ? 'Configure Git, Dockerfile, Compose, or Image per service'
+                    : `${project.gitOrg} (Webhook active · TLS verified)`}
                 </p>
               </div>
-              <StatusText status="Connected" />
+              <StatusText status={project.gitProvider === 'none' ? 'Ready' : 'Connected'} />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2 py-2">
               <div>

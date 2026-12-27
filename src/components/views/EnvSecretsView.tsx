@@ -1,11 +1,24 @@
 import React, { useMemo, useState } from 'react';
-import { Eye, EyeOff, Plus, Download, RotateCw, ShieldCheck, Trash2 } from 'lucide-react';
-import type { ScaceState } from '../../types/scace.ts';
+import {
+  Eye,
+  EyeOff,
+  Plus,
+  Download,
+  RotateCw,
+  ShieldCheck,
+  Trash2,
+  Pencil,
+  Check,
+  X,
+  Copy,
+} from 'lucide-react';
+import type { EnvVarItem, ScaceState } from '../../types/scace.ts';
 import { Button, Card, InputField, SelectField } from '../ui/Primitives.tsx';
 
 export function EnvSecretsView({
   state,
   onAddEnvVar,
+  onUpdateEnvVar,
   onRotateSecret,
   onDeleteEnvVar,
   onOpenProject,
@@ -13,6 +26,10 @@ export function EnvSecretsView({
 }: {
   state: ScaceState;
   onAddEnvVar: (key: string, value: string, scope: 'Runtime' | 'Build + Runtime') => void;
+  onUpdateEnvVar: (
+    id: string,
+    patch: Partial<Pick<EnvVarItem, 'keyName' | 'secretValue' | 'scope'>>,
+  ) => void;
   onRotateSecret: (id: string) => void;
   onDeleteEnvVar: (id: string) => void;
   onOpenProject: (projectKey: string) => void;
@@ -25,6 +42,11 @@ export function EnvSecretsView({
   const [value, setValue] = useState('');
   const [scope, setScope] = useState<'Runtime' | 'Build + Runtime'>('Runtime');
 
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editKey, setEditKey] = useState('');
+  const [editVal, setEditVal] = useState('');
+  const [editScope, setEditScope] = useState<'Runtime' | 'Build + Runtime'>('Runtime');
+
   const visible = useMemo(() => {
     return state.envVars.filter((e) => {
       if (tab === 'cluster') return e.level === 'cluster';
@@ -32,6 +54,32 @@ export function EnvSecretsView({
       return true;
     });
   }, [state.envVars, tab]);
+
+  const startEdit = (env: EnvVarItem) => {
+    setEditingId(env.id);
+    setEditKey(env.keyName);
+    setEditVal(env.secretValue);
+    setEditScope(env.scope);
+  };
+
+  const commitEdit = (id: string) => {
+    if (!editKey.trim()) return;
+    onUpdateEnvVar(id, {
+      keyName: editKey.trim().toUpperCase(),
+      secretValue: editVal,
+      scope: editScope,
+    });
+    setEditingId(null);
+  };
+
+  const copySecret = async (val: string, key: string) => {
+    try {
+      await navigator.clipboard.writeText(val);
+      onToast(`Copied ${key}`);
+    } catch {
+      onToast(`Ready to copy ${key}`);
+    }
+  };
 
   const exportVault = () => {
     const content = visible.map((e) => `${e.keyName}=${e.valueMasked}`).join('\n');
@@ -51,7 +99,7 @@ export function EnvSecretsView({
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight text-ink">Environment &amp; secrets vault</h1>
           <p className="text-sm text-ink-muted">
-            Cluster-global and project-scoped keys encrypted with AES-256-GCM before container injection.
+            Cluster-global and project-scoped keys encrypted with AES-256-GCM before container injection. Edit, rotate, or delete secrets in place.
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -87,7 +135,9 @@ export function EnvSecretsView({
         </Card>
         <Card className="p-4 space-y-1">
           <p className="text-xs text-ink-muted">Last rotation</p>
-          <p className="text-2xl font-semibold font-mono tabular-nums text-ink">4d ago</p>
+          <p className="text-2xl font-semibold font-mono tabular-nums text-ink">
+            {state.envVars.some((e) => e.updatedLabel.toLowerCase().includes('just now')) ? 'Just now' : '4d ago'}
+          </p>
         </Card>
       </div>
 
@@ -159,35 +209,90 @@ export function EnvSecretsView({
               </tr>
             </thead>
             <tbody className="divide-y divide-line/70">
-              {visible.map((env) => (
-                <tr key={env.id} className="hover:bg-surface-low/40">
-                  <td className="py-3 px-5 font-mono font-semibold text-ink">{env.keyName}</td>
-                  <td className="py-3 px-4 font-mono text-ink-muted max-w-[280px] truncate">
-                    {reveal ? env.secretValue : env.valueMasked}
-                  </td>
-                  <td className="py-3 px-4 text-ink-muted">{env.scope}</td>
-                  <td className="py-3 px-4 text-ink-muted">{env.inheritedBy}</td>
-                  <td className="py-3 px-5 text-right whitespace-nowrap space-x-1">
-                    <Button variant="secondary" size="sm" onClick={() => onRotateSecret(env.id)}>
-                      <RotateCw className="w-3.5 h-3.5" />
-                      Rotate
-                    </Button>
-                    {env.projectKey && (
-                      <Button variant="ghost" size="sm" onClick={() => onOpenProject(env.projectKey)}>
-                        Open project
-                      </Button>
-                    )}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      aria-label={`Delete ${env.keyName}`}
-                      onClick={() => onDeleteEnvVar(env.id)}
-                    >
-                      <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
-                    </Button>
-                  </td>
-                </tr>
-              ))}
+              {visible.map((env) => {
+                const isEditing = editingId === env.id;
+                return (
+                  <tr key={env.id} className="hover:bg-surface-low/40">
+                    <td className="py-3 px-5 font-mono font-semibold text-ink">
+                      {isEditing ? (
+                        <input
+                          value={editKey}
+                          onChange={(e) => setEditKey(e.target.value.toUpperCase())}
+                          className="w-full min-w-[140px] px-2 py-1 text-xs font-mono bg-canvas border border-line rounded-[4px] text-ink outline-none focus:border-secondary"
+                        />
+                      ) : (
+                        env.keyName
+                      )}
+                    </td>
+                    <td className="py-3 px-4 font-mono text-ink-muted max-w-[280px]">
+                      {isEditing ? (
+                        <input
+                          value={editVal}
+                          onChange={(e) => setEditVal(e.target.value)}
+                          placeholder="New secret value"
+                          className="w-full min-w-[180px] px-2 py-1 text-xs font-mono bg-canvas border border-line rounded-[4px] text-ink outline-none focus:border-secondary"
+                        />
+                      ) : (
+                        <span className="block truncate">{reveal ? env.secretValue : env.valueMasked}</span>
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-ink-muted">
+                      {isEditing ? (
+                        <select
+                          value={editScope}
+                          onChange={(e) => setEditScope(e.target.value as 'Runtime' | 'Build + Runtime')}
+                          className="px-2 py-1 text-xs bg-canvas border border-line rounded-[4px] text-ink"
+                        >
+                          <option value="Runtime">Runtime</option>
+                          <option value="Build + Runtime">Build + Runtime</option>
+                        </select>
+                      ) : (
+                        env.scope
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-ink-muted">{env.inheritedBy}</td>
+                    <td className="py-3 px-5 text-right whitespace-nowrap space-x-1">
+                      {isEditing ? (
+                        <>
+                          <Button variant="primary" size="sm" onClick={() => commitEdit(env.id)}>
+                            <Check className="w-3.5 h-3.5" />
+                            Save
+                          </Button>
+                          <Button variant="ghost" size="sm" onClick={() => setEditingId(null)}>
+                            <X className="w-3.5 h-3.5" />
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button variant="ghost" size="sm" aria-label={`Edit ${env.keyName}`} onClick={() => startEdit(env)}>
+                            <Pencil className="w-3.5 h-3.5" />
+                          </Button>
+                          <Button variant="ghost" size="sm" aria-label={`Copy ${env.keyName}`} onClick={() => copySecret(env.secretValue, env.keyName)}>
+                            <Copy className="w-3.5 h-3.5" />
+                          </Button>
+                          <Button variant="secondary" size="sm" onClick={() => onRotateSecret(env.id)}>
+                            <RotateCw className="w-3.5 h-3.5" />
+                            Rotate
+                          </Button>
+                          {env.projectKey && (
+                            <Button variant="ghost" size="sm" onClick={() => onOpenProject(env.projectKey)}>
+                              Project
+                            </Button>
+                          )}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            aria-label={`Delete ${env.keyName}`}
+                            onClick={() => onDeleteEnvVar(env.id)}
+                          >
+                            <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+                          </Button>
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -196,7 +301,7 @@ export function EnvSecretsView({
       <Card className="p-4 flex items-center gap-3 bg-surface-low/60">
         <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
         <p className="text-xs text-ink-muted">
-          KMS master envelope key is healthy and synced across all 3 cluster nodes. Values remain redacted in exports and build logs.
+          KMS master envelope key is healthy and synced across all {state.nodes.length} cluster node{state.nodes.length === 1 ? '' : 's'}. Values remain redacted in exports and build logs.
         </p>
       </Card>
     </div>

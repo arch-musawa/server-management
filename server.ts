@@ -481,11 +481,15 @@ app.delete('/api/services/:id', requireAuth, async (req: AuthRequest, res) => {
 
 const patchServiceSchema = z.object({
   name: z.string().min(2).max(80).optional(),
+  projectKey: z.string().min(2).max(64).optional(),
+  repo: z.string().max(240).optional(),
   branch: z.string().max(80).optional(),
   buildPack: z.string().max(80).optional(),
   rootDir: z.string().max(120).optional(),
   buildCommand: z.string().max(240).optional(),
   startCommand: z.string().max(240).optional(),
+  containerPort: z.number().int().min(1).max(65535).optional(),
+  domain: z.string().max(160).optional(),
   replicas: z.number().int().min(1).max(32).optional(),
   nodeName: z.string().max(80).optional(),
   cpuLimit: z.number().positive().max(64).optional(),
@@ -493,6 +497,8 @@ const patchServiceSchema = z.object({
   healthPath: z.string().max(120).optional(),
   healthInterval: z.string().max(40).optional(),
   healthRetries: z.number().int().min(1).max(20).optional(),
+  autoDeploy: z.boolean().optional(),
+  prPreviews: z.boolean().optional(),
   status: z.enum(['Ready', 'Building', 'Failed', 'Paused']).optional(),
 });
 
@@ -553,6 +559,43 @@ app.post('/api/env-vars', requireAuth, async (req: AuthRequest, res) => {
   } catch (error) {
     console.error('Failed to add env var:', error);
     res.status(500).json({ error: 'Failed to save environment variable.' });
+  }
+});
+
+app.patch('/api/env-vars/:id', requireAuth, async (req: AuthRequest, res) => {
+  const parsed = z.object({
+    keyName: z.string().min(1).max(120).optional(),
+    secretValue: z.string().max(4000).optional(),
+    scope: z.enum(['Runtime', 'Build + Runtime']).optional(),
+  }).safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid environment variable update payload.' });
+    return;
+  }
+  try {
+    const wsId = await ensureWorkspaceId(req.user!.uid);
+    const id = String(req.params.id);
+    const updateData: Partial<typeof envVars.$inferInsert> = {
+      updatedLabel: 'Updated just now',
+    };
+    if (parsed.data.keyName !== undefined) updateData.keyName = parsed.data.keyName;
+    if (parsed.data.scope !== undefined) updateData.scope = parsed.data.scope;
+    if (parsed.data.secretValue !== undefined) {
+      updateData.secretValue = parsed.data.secretValue;
+      updateData.valueMasked =
+        parsed.data.secretValue.length > 8
+          ? `${parsed.data.secretValue.slice(0, 4)}••••••••`
+          : '••••••••';
+    }
+    await db
+      .update(envVars)
+      .set(updateData)
+      .where(and(eq(envVars.workspaceId, wsId), eq(envVars.envKeyId, id)));
+    await recordAudit(wsId, req.user!.email ?? 'Operator', 'Security', 'Updated env variable', parsed.data.keyName ?? id);
+    res.json({ ok: true });
+  } catch (error) {
+    console.error('Failed to update env var:', error);
+    res.status(500).json({ error: 'Failed to update environment variable.' });
   }
 });
 
@@ -745,6 +788,25 @@ app.post('/api/cron-jobs', requireAuth, async (req: AuthRequest, res) => {
   } catch (error) {
     console.error('Failed to create cron job:', error);
     res.status(500).json({ error: 'Failed to create cron job.' });
+  }
+});
+
+app.patch('/api/cron-jobs/:id', requireAuth, async (req: AuthRequest, res) => {
+  const parsed = z.object({ enabled: z.boolean() }).safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Invalid cron job update payload.' });
+    return;
+  }
+  try {
+    const wsId = await ensureWorkspaceId(req.user!.uid);
+    await db
+      .update(cronJobs)
+      .set({ enabled: parsed.data.enabled })
+      .where(and(eq(cronJobs.workspaceId, wsId), eq(cronJobs.jobKey, String(req.params.id))));
+    res.json({ ok: true });
+  } catch (error) {
+    console.error('Failed to update cron job:', error);
+    res.status(500).json({ error: 'Failed to update cron job.' });
   }
 });
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { GitBranch, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import type { ScaceState } from '../../types/scace.ts';
 import { Button, InputField, SelectField, SlideOverSheet } from '../ui/Primitives.tsx';
 
@@ -8,7 +8,6 @@ export function CreateProjectSheet({
   state,
   onClose,
   onSubmit,
-  onManageIntegrations,
 }: {
   open: boolean;
   state: ScaceState;
@@ -21,14 +20,12 @@ export function CreateProjectSheet({
     environments: string[];
     gitProvider: 'github' | 'gitlab' | 'none';
   }) => void;
-  onManageIntegrations: () => void;
 }) {
   const [slug, setSlug] = useState('payments-stack');
-  const [desc, setDesc] = useState('Checkout API, webhook workers, and isolated cache.');
+  const [desc, setDesc] = useState('Services, shared environment variables, and isolated container network.');
   const [envs, setEnvs] = useState<string[]>(['Production', 'Staging', 'PR Previews']);
   const [defaultNode, setDefaultNode] = useState(state.nodes[0]?.name || 'fra-hetzner-01');
   const [isolatedNetwork, setIsolatedNetwork] = useState(true);
-  const [gitProvider, setGitProvider] = useState<'github' | 'gitlab' | 'none'>('github');
 
   const toggleEnv = (env: string) => {
     setEnvs((prev) =>
@@ -41,13 +38,15 @@ export function CreateProjectSheet({
   return (
     <SlideOverSheet
       open={open}
-      eyebrow={`${state.workspace.slug} workspace`}
+      eyebrow={`${state.workspace.slug} organization`}
       title="Create new project"
-      description="Group related services, shared environment variables, and private Docker networks under one project."
+      description="Create a project to group services, shared environment variables, and private Docker networks. You can attach Git, Dockerfile, Docker Compose, or image sources when adding services."
       onClose={onClose}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+          <Button variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
           <Button
             variant="primary"
             onClick={() => {
@@ -57,7 +56,7 @@ export function CreateProjectSheet({
                 defaultNode,
                 isolatedNetwork,
                 environments: envs.length ? envs : ['Production'],
-                gitProvider,
+                gitProvider: 'none',
               });
               onClose();
             }}
@@ -134,56 +133,6 @@ export function CreateProjectSheet({
           className="mt-1 accent-accent w-4 h-4"
         />
       </label>
-
-      <div className="space-y-2">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-ink">Git provider integration (optional)</span>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onManageIntegrations();
-            }}
-            className="text-xs text-secondary hover:underline cursor-pointer"
-          >
-            Manage integrations
-          </button>
-        </div>
-        <div className="grid grid-cols-3 gap-2">
-          {([
-            ['github', 'GitHub App'],
-            ['gitlab', 'GitLab'],
-            ['none', 'Add later'],
-          ] as const).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setGitProvider(key)}
-              className={`px-3 py-2 rounded-[5px] border text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer ${
-                gitProvider === key
-                  ? 'border-secondary bg-secondary-soft text-ink'
-                  : 'border-line bg-canvas text-ink-muted'
-              }`}
-            >
-              <GitBranch className="w-3.5 h-3.5" />
-              {label}
-            </button>
-          ))}
-        </div>
-        {gitProvider !== 'none' && (
-          <div className="p-3.5 rounded-[5px] border border-line bg-surface-low/50 text-xs flex items-center justify-between">
-            <div>
-              <p className="font-semibold text-ink">
-                {gitProvider === 'github' ? 'Scace Cloud Builder · acme-commerce' : 'GitLab · gitlab.acme-infra.dev'}
-              </p>
-              <p className="text-ink-muted text-[11px]">
-                Auto-syncs repositories and PR/MR preview webhooks.
-              </p>
-            </div>
-            <span className="text-emerald-700 dark:text-emerald-400 font-medium">Connected</span>
-          </div>
-        )}
-      </div>
     </SlideOverSheet>
   );
 }
